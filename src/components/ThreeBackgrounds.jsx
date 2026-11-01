@@ -37,37 +37,40 @@ function CyberGrid({ color }) {
     );
 }
 
+const NEURAL_PARTICLE_COUNT = 100;
+const NEURAL_MAX_DISTANCE = 4;
+function createNeuralPositionsAndLines() {
+    const pos = new Float32Array(NEURAL_PARTICLE_COUNT * 3);
+    for (let i = 0; i < NEURAL_PARTICLE_COUNT * 3; i++) {
+        pos[i] = (((i * 1.618033) % 1) - 0.5) * 30;
+    }
+    const linePositions = [];
+    for (let i = 0; i < NEURAL_PARTICLE_COUNT; i++) {
+        for (let j = i + 1; j < NEURAL_PARTICLE_COUNT; j++) {
+            const dx = pos[i * 3] - pos[j * 3];
+            const dy = pos[i * 3 + 1] - pos[j * 3 + 1];
+            const dz = pos[i * 3 + 2] - pos[j * 3 + 2];
+            const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
+            if (dist < NEURAL_MAX_DISTANCE) {
+                linePositions.push(
+                    pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2],
+                    pos[j * 3], pos[j * 3 + 1], pos[j * 3 + 2]
+                );
+            }
+        }
+    }
+    return [pos, new Float32Array(linePositions)];
+}
+const [NEURAL_POSITIONS, NEURAL_LINES] = createNeuralPositionsAndLines();
+
 // ─── 2. NEURAL NETWORK SCENE ────────────────────────────────────────────────
 function NeuralNetwork({ color }) {
     const pointsRef = useRef();
     const linesRef = useRef();
     
-    const particleCount = 100;
-    const maxDistance = 4;
-
-    const [positions, lines] = useMemo(() => {
-        const pos = new Float32Array(particleCount * 3);
-        for (let i = 0; i < particleCount * 3; i++) {
-            pos[i] = (Math.random() - 0.5) * 30;
-        }
-        
-        const linePositions = [];
-        for (let i = 0; i < particleCount; i++) {
-            for (let j = i + 1; j < particleCount; j++) {
-                const dx = pos[i * 3] - pos[j * 3];
-                const dy = pos[i * 3 + 1] - pos[j * 3 + 1];
-                const dz = pos[i * 3 + 2] - pos[j * 3 + 2];
-                const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
-                if (dist < maxDistance) {
-                    linePositions.push(
-                        pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2],
-                        pos[j * 3], pos[j * 3 + 1], pos[j * 3 + 2]
-                    );
-                }
-            }
-        }
-        return [pos, new Float32Array(linePositions)];
-    }, []);
+    const particleCount = NEURAL_PARTICLE_COUNT;
+    const positions = NEURAL_POSITIONS;
+    const lines = NEURAL_LINES;
 
     useFrame((state) => {
         if (pointsRef.current && linesRef.current) {
@@ -98,6 +101,17 @@ function NeuralNetwork({ color }) {
     );
 }
 
+const FLOATING_GEOMETRY_ITEMS = Array.from({ length: 20 }).map((_, i) => ({
+    key: i,
+    type: i % 3,
+    wireframe: i % 2 === 0,
+    position: [
+        (((i * 1.618033) % 1) - 0.5) * 30,
+        (((i * 2.718281) % 1) - 0.5) * 30,
+        (((i * 3.141592) % 1) - 0.5) * 20 - 10
+    ]
+}));
+
 // ─── 3. FLOATING GEOMETRY SCENE ─────────────────────────────────────────────
 function FloatingGeometry({ color }) {
     const groupRef = useRef();
@@ -114,11 +128,11 @@ function FloatingGeometry({ color }) {
             <ambientLight intensity={0.5} />
             <directionalLight position={[10, 10, 5]} intensity={1} color={color} />
             <group ref={groupRef}>
-                {Array.from({ length: 20 }).map((_, i) => (
-                    <Float key={i} speed={2} rotationIntensity={2} floatIntensity={2} position={[(Math.random() - 0.5) * 30, (Math.random() - 0.5) * 30, (Math.random() - 0.5) * 20 - 10]}>
+                {FLOATING_GEOMETRY_ITEMS.map((item) => (
+                    <Float key={item.key} speed={2} rotationIntensity={2} floatIntensity={2} position={item.position}>
                         <mesh>
-                            {i % 3 === 0 ? <boxGeometry args={[1, 1, 1]} /> : i % 3 === 1 ? <octahedronGeometry args={[1]} /> : <icosahedronGeometry args={[1]} />}
-                            <meshStandardMaterial color={color} wireframe={i % 2 === 0} transparent opacity={0.3} />
+                            {item.type === 0 ? <boxGeometry args={[1, 1, 1]} /> : item.type === 1 ? <octahedronGeometry args={[1]} /> : <icosahedronGeometry args={[1]} />}
+                            <meshStandardMaterial color={color} wireframe={item.wireframe} transparent opacity={0.3} />
                         </mesh>
                     </Float>
                 ))}
@@ -127,23 +141,26 @@ function FloatingGeometry({ color }) {
     );
 }
 
+const VORTEX_COUNT = 2000;
+function createVortexPositions(count) {
+    const pos = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+        const radius = ((i * 1.618033) % 1) * 20;
+        const angle = ((i * 2.718281) % 1) * Math.PI * 2;
+        const height = (((i * 3.141592) % 1) - 0.5) * 30;
+        pos[i * 3] = Math.cos(angle) * radius;
+        pos[i * 3 + 1] = height;
+        pos[i * 3 + 2] = Math.sin(angle) * radius;
+    }
+    return pos;
+}
+const VORTEX_INITIAL_POSITIONS = createVortexPositions(VORTEX_COUNT);
+
 // ─── 4. VORTEX SCENE ────────────────────────────────────────────────────────
 function Vortex({ color }) {
     const pointsRef = useRef();
-    const count = 2000;
-
-    const positions = useMemo(() => {
-        const pos = new Float32Array(count * 3);
-        for (let i = 0; i < count; i++) {
-            const radius = Math.random() * 20;
-            const angle = Math.random() * Math.PI * 2;
-            const height = (Math.random() - 0.5) * 30;
-            pos[i * 3] = Math.cos(angle) * radius;
-            pos[i * 3 + 1] = height;
-            pos[i * 3 + 2] = Math.sin(angle) * radius;
-        }
-        return pos;
-    }, []);
+    const count = VORTEX_COUNT;
+    const positions = VORTEX_INITIAL_POSITIONS;
 
     useFrame((state) => {
         if (pointsRef.current) {

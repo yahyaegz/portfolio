@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '../context/LanguageContext';
 import SplitTextReveal from './SplitTextReveal';
 import SectionBackground from './SectionBackground';
-import mnistWeights from '../data/mnist_weights.json';
 
 // Custom lightweight Feedforward Neural Network for Sandbox (2D classification)
 class SandboxNN {
@@ -711,7 +710,26 @@ class MNISTPretrainedMLP {
     }
 }
 
-const pretrainedMNISTModel = new MNISTPretrainedMLP(mnistWeights);
+let mnistModelInstance = null;
+let mnistModelLoadingPromise = null;
+
+function getMNISTModel() {
+    if (mnistModelInstance) return Promise.resolve(mnistModelInstance);
+    if (!mnistModelLoadingPromise) {
+        mnistModelLoadingPromise = fetch('/data/mnist_weights.json')
+            .then(res => res.json())
+            .then(weights => {
+                mnistModelInstance = new MNISTPretrainedMLP(weights);
+                return mnistModelInstance;
+            })
+            .catch(err => {
+                console.error('Failed to load MNIST weights:', err);
+                mnistModelLoadingPromise = null;
+                return null;
+            });
+    }
+    return mnistModelLoadingPromise;
+}
 
 // Genetic Algorithm DNA class storing vector forces
 class GeneticDNA {
@@ -1205,6 +1223,7 @@ export default function AILab() {
 
     useEffect(() => {
         if (activeTab === 'sketch') {
+            getMNISTModel();
             setTimeout(initSketchpad, 100);
         }
     }, [activeTab]);
@@ -1322,7 +1341,14 @@ export default function AILab() {
             return;
         }
 
-        const { out } = pretrainedMNISTModel.forward(inputs);
+        if (!mnistModelInstance) {
+            getMNISTModel().then(model => {
+                if (model) processDrawing();
+            });
+            return;
+        }
+
+        const { out } = mnistModelInstance.forward(inputs);
         
         // Update Neural Vision Viewport
         const visionCanvas = visionCanvasRef.current;

@@ -12,6 +12,33 @@ function randomGaussian() {
   return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
 }
 
+function createKNNPoints() {
+  const pts = [];
+  const centers = [
+    { x: CANVAS_WIDTH * 0.3, y: CANVAS_HEIGHT * 0.7, c: 0 },
+    { x: CANVAS_WIDTH * 0.7, y: CANVAS_HEIGHT * 0.3, c: 1 },
+  ];
+  
+  centers.forEach(center => {
+    for (let i = 0; i < 40; i++) {
+      pts.push({
+        x: Math.max(10, Math.min(CANVAS_WIDTH - 10, center.x + randomGaussian() * 60)),
+        y: Math.max(10, Math.min(CANVAS_HEIGHT - 10, center.y + randomGaussian() * 60)),
+        cls: center.c
+      });
+    }
+  });
+  
+  for (let i = 0; i < 15; i++) {
+    pts.push({
+      x: Math.random() * CANVAS_WIDTH,
+      y: Math.random() * CANVAS_HEIGHT,
+      cls: Math.random() > 0.5 ? 1 : 0
+    });
+  }
+  return pts;
+}
+
 export default function AlgoKNN() {
   const canvasRef = useRef(null);
   
@@ -20,42 +47,14 @@ export default function AlgoKNN() {
   const [testPoint, setTestPoint] = useState(null);
   const [testClass, setTestClass] = useState(null);
 
-  const pointsRef = useRef([]);
+  const pointsRef = useRef(createKNNPoints());
   const reqRef = useRef();
 
   const generatePoints = useCallback(() => {
-    pointsRef.current = [];
-    // Generate two blobs
-    const centers = [
-      { x: CANVAS_WIDTH * 0.3, y: CANVAS_HEIGHT * 0.7, c: 0 },
-      { x: CANVAS_WIDTH * 0.7, y: CANVAS_HEIGHT * 0.3, c: 1 },
-    ];
-    
-    centers.forEach(center => {
-      for (let i = 0; i < 40; i++) {
-        pointsRef.current.push({
-          x: Math.max(10, Math.min(CANVAS_WIDTH - 10, center.x + randomGaussian() * 60)),
-          y: Math.max(10, Math.min(CANVAS_HEIGHT - 10, center.y + randomGaussian() * 60)),
-          cls: center.c
-        });
-      }
-    });
-    
-    // Add some random noise
-    for (let i = 0; i < 15; i++) {
-      pointsRef.current.push({
-        x: Math.random() * CANVAS_WIDTH,
-        y: Math.random() * CANVAS_HEIGHT,
-        cls: Math.random() > 0.5 ? 1 : 0
-      });
-    }
+    pointsRef.current = createKNNPoints();
     setTestPoint(null);
     setTestClass(null);
   }, []);
-
-  useEffect(() => {
-    generatePoints();
-  }, [generatePoints]);
 
   const classify = useCallback((x, y, kVal) => {
     if (pointsRef.current.length === 0) return 0;

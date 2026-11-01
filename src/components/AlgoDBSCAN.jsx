@@ -15,6 +15,36 @@ function randomGaussian() {
   return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
 }
 
+function createDBSCANPoints() {
+  const pts = [];
+  const centers = [
+    { x: CANVAS_WIDTH * 0.25, y: CANVAS_HEIGHT * 0.3 },
+    { x: CANVAS_WIDTH * 0.75, y: CANVAS_HEIGHT * 0.7 },
+    { x: CANVAS_WIDTH * 0.5, y: CANVAS_HEIGHT * 0.5 },
+  ];
+  centers.forEach(center => {
+    for (let i = 0; i < 30; i++) {
+      pts.push({
+        x: Math.max(10, Math.min(CANVAS_WIDTH - 10, center.x + randomGaussian() * 35)),
+        y: Math.max(10, Math.min(CANVAS_HEIGHT - 10, center.y + randomGaussian() * 35)),
+        visited: false,
+        cluster: null, // -1 means noise
+        isCore: false
+      });
+    }
+  });
+  for (let i = 0; i < 20; i++) {
+    pts.push({
+      x: Math.random() * CANVAS_WIDTH,
+      y: Math.random() * CANVAS_HEIGHT,
+      visited: false,
+      cluster: null,
+      isCore: false
+    });
+  }
+  return pts;
+}
+
 export default function AlgoDBSCAN() {
   const canvasRef = useRef(null);
   
@@ -22,60 +52,20 @@ export default function AlgoDBSCAN() {
   const [minPts, setMinPts] = useState(4);
   const [isAutoRunning, setIsAutoRunning] = useState(false);
   const [converged, setConverged] = useState(false);
-  const [pointsCount, setPointsCount] = useState(0);
 
-  const pointsRef = useRef([]);
+  const pointsRef = useRef(createDBSCANPoints());
   // phase: 'find_core', 'expand_cluster', 'done'
   const animStateRef = useRef({ phase: 'find_core', pIdx: 0, currentCluster: 0, neighborsToVisit: [] });
   const reqRef = useRef();
 
-  const syncState = useCallback(() => {
-    setPointsCount(pointsRef.current.length);
-  }, []);
-
   const generatePoints = useCallback(() => {
     setIsAutoRunning(false);
     setConverged(false);
-    pointsRef.current = [];
+    pointsRef.current = createDBSCANPoints();
     animStateRef.current = { phase: 'find_core', pIdx: 0, currentCluster: 0, neighborsToVisit: [] };
-    
-    // Generate blobs
-    const centers = [
-      { x: CANVAS_WIDTH * 0.25, y: CANVAS_HEIGHT * 0.3 },
-      { x: CANVAS_WIDTH * 0.75, y: CANVAS_HEIGHT * 0.7 },
-      { x: CANVAS_WIDTH * 0.5, y: CANVAS_HEIGHT * 0.5 },
-    ];
-    
-    centers.forEach(center => {
-      for (let i = 0; i < 30; i++) {
-        pointsRef.current.push({
-          x: Math.max(10, Math.min(CANVAS_WIDTH - 10, center.x + randomGaussian() * 35)),
-          y: Math.max(10, Math.min(CANVAS_HEIGHT - 10, center.y + randomGaussian() * 35)),
-          visited: false,
-          cluster: null, // -1 means noise
-          isCore: false
-        });
-      }
-    });
-    
-    // Add uniform noise
-    for (let i = 0; i < 20; i++) {
-      pointsRef.current.push({
-        x: Math.random() * CANVAS_WIDTH,
-        y: Math.random() * CANVAS_HEIGHT,
-        visited: false,
-        cluster: null,
-        isCore: false
-      });
-    }
-    syncState();
-  }, [syncState]);
+  }, []);
 
-  useEffect(() => {
-    generatePoints();
-  }, [generatePoints]);
-
-  const getNeighbors = (pIdx) => {
+  const getNeighbors = useCallback((pIdx) => {
     const p1 = pointsRef.current[pIdx];
     const neighbors = [];
     for (let i = 0; i < pointsRef.current.length; i++) {
@@ -86,7 +76,7 @@ export default function AlgoDBSCAN() {
       }
     }
     return neighbors;
-  };
+  }, [eps]);
 
   const doStep = useCallback(() => {
     if (converged) return;
@@ -147,7 +137,7 @@ export default function AlgoDBSCAN() {
         p.cluster = state.currentCluster;
       }
     }
-  }, [converged, eps, minPts]);
+  }, [converged, minPts, getNeighbors]);
 
   useEffect(() => {
     let interval;
@@ -259,7 +249,6 @@ export default function AlgoDBSCAN() {
       animStateRef.current = { phase: 'find_core', pIdx: 0, currentCluster: 0, neighborsToVisit: [] };
       setConverged(false);
     }
-    syncState();
   };
 
   const restart = () => {

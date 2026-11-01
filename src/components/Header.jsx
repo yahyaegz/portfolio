@@ -100,8 +100,43 @@ export default function Header() {
     const { language, t } = useLanguage();
     const navRef = useRef(null);
     const langRef = useRef(null);
+    const labsRef = useRef(null);
     const hamburgerRef = useRef(null);
     const activeSection = useActiveSection(SECTION_IDS);
+
+    const [labsDropdown, setLabsDropdown] = useState(false);
+    const [recruiterMode, setRecruiterMode] = useState(() => {
+        return typeof localStorage !== 'undefined' && localStorage.getItem('recruiter-mode') === 'true';
+    });
+
+    const toggleRecruiterMode = () => {
+        const next = !recruiterMode;
+        setRecruiterMode(next);
+        if (typeof localStorage !== 'undefined') localStorage.setItem('recruiter-mode', String(next));
+        if (typeof document !== 'undefined') {
+            if (next) {
+                document.documentElement.classList.add('recruiter-mode');
+            } else {
+                document.documentElement.classList.remove('recruiter-mode');
+            }
+            window.dispatchEvent(new CustomEvent('toggle-recruiter-mode', { detail: { active: next } }));
+        }
+    };
+
+    useEffect(() => {
+        if (recruiterMode && typeof document !== 'undefined') {
+            document.documentElement.classList.add('recruiter-mode');
+        }
+    }, [recruiterMode]);
+
+    useEffect(() => {
+        if (!labsDropdown) return;
+        const handleClick = (e) => {
+            if (labsRef.current && !labsRef.current.contains(e.target)) setLabsDropdown(false);
+        };
+        document.addEventListener('click', handleClick);
+        return () => document.removeEventListener('click', handleClick);
+    }, [labsDropdown]);
 
     useEffect(() => {
         const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -110,7 +145,7 @@ export default function Header() {
     }, []);
 
     useEffect(() => {
-        const handleResize = () => { setOpen(false); setLangDropdown(false); };
+        const handleResize = () => { setOpen(false); setLangDropdown(false); setLabsDropdown(false); };
         window.addEventListener('resize', handleResize);
         return () => window.removeEventListener('resize', handleResize);
     }, []);
@@ -147,17 +182,44 @@ export default function Header() {
         return () => { document.body.style.overflow = ''; };
     }, [open]);
 
-    const navItems = [
+    const labItems = [
+        { href: '#ai-lab', id: 'ai-lab', label: t('nav.aiLab') || 'AI Neural Lab', icon: 'fa-brain', desc: 'In-browser backpropagation & MNIST' },
+        { href: '#algo-observatory', id: 'algo-observatory', label: 'Algorithm Observatory', icon: 'fa-network-wired', desc: 'Sorting, clustering & ML models' },
+        { href: '#devops-control', id: 'devops-control', label: 'DevOps Mission Control', icon: 'fa-server', desc: 'Jenkins & Prometheus simulator' },
+        { href: '#dev-arcade', id: 'dev-arcade', label: t('nav.devArcade') || 'Dev Arcade', icon: 'fa-gamepad', desc: 'Retro games with AI telemetry' },
+        { href: '#code-canvas', id: 'code-canvas', label: 'Code Canvas', icon: 'fa-laptop-code', desc: 'Live generative GPU shaders' },
+    ];
+
+    const labIds = ['ai-lab', 'algo-observatory', 'devops-control', 'dev-arcade', 'code-canvas'];
+    const isLabActive = labIds.includes(activeSection);
+
+    const primaryNavItems = [
         { href: '#home', id: 'home', label: t('nav.home') },
         { href: '#services', id: 'services', label: t('nav.services') },
         { href: '#skills', id: 'skills', label: t('nav.skills') },
-        { href: '#code-canvas', id: 'code-canvas', label: 'Code Canvas' },
         { href: '#projects', id: 'projects', label: t('nav.projects') },
-        { href: '#ai-lab', id: 'ai-lab', label: t('nav.aiLab') },
-        { href: '#algo-observatory', id: 'algo-observatory', label: 'Observatory' },
+        { 
+            isDropdown: true, 
+            id: 'labs', 
+            label: language === 'ar' ? 'المختبرات التفاعلية' : language === 'fr' ? 'Labs Interactifs' : language === 'es' ? 'Labs Interactivos' : 'Interactive Labs',
+            items: labItems 
+        },
         { href: '#resume-hub', id: 'resume-hub', label: t('nav.resumeHub') },
-        { href: '#dev-arcade', id: 'dev-arcade', label: t('nav.devArcade') },
-        { href: '#devops-control', id: 'devops-control', label: 'DevOps' },
+        { href: '#certifications', id: 'certifications', label: t('nav.certifications') },
+        { href: '#contact', id: 'contact', label: t('nav.contact') },
+    ];
+
+    const allMobileNavItems = [
+        { href: '#home', id: 'home', label: t('nav.home') },
+        { href: '#services', id: 'services', label: t('nav.services') },
+        { href: '#skills', id: 'skills', label: t('nav.skills') },
+        { href: '#projects', id: 'projects', label: t('nav.projects') },
+        { href: '#ai-lab', id: 'ai-lab', label: t('nav.aiLab') || 'AI Lab' },
+        { href: '#algo-observatory', id: 'algo-observatory', label: 'Algorithm Observatory' },
+        { href: '#devops-control', id: 'devops-control', label: 'DevOps Control' },
+        { href: '#dev-arcade', id: 'dev-arcade', label: t('nav.devArcade') || 'Dev Arcade' },
+        { href: '#code-canvas', id: 'code-canvas', label: 'Code Canvas' },
+        { href: '#resume-hub', id: 'resume-hub', label: t('nav.resumeHub') },
         { href: '#certifications', id: 'certifications', label: t('nav.certifications') },
         { href: '#contact', id: 'contact', label: t('nav.contact') },
     ];
@@ -213,32 +275,112 @@ export default function Header() {
                 </div>
 
                 <nav className="hidden xl:block" role="navigation" aria-label="Main navigation">
-                    <div className="flex items-center gap-0.5 xl:gap-1 2xl:gap-2">
-                        {navItems.map(item => (
-                            <motion.a
-                                key={item.href}
-                                href={item.href}
-                                className={`relative rounded-full px-2.5 2xl:px-3 py-1.5 text-[13px] 2xl:text-sm font-semibold transition-colors ${
-                                    activeSection === item.id
-                                        ? 'text-accent'
-                                        : 'text-secondary hover:text-primary'
+                    <div className="flex items-center gap-0.5 xl:gap-1 2xl:gap-1.5">
+                        {primaryNavItems.map(item => {
+                            if (item.isDropdown) {
+                                return (
+                                    <div key={item.id} className="relative" ref={labsRef}>
+                                        <motion.button
+                                            type="button"
+                                            onClick={() => setLabsDropdown(prev => !prev)}
+                                            className={`relative flex items-center gap-1.5 rounded-full px-2.5 2xl:px-3 py-1.5 text-[13px] 2xl:text-sm font-semibold transition-colors ${
+                                                isLabActive
+                                                    ? 'text-accent'
+                                                    : 'text-secondary hover:text-primary'
+                                            }`}
+                                            aria-expanded={labsDropdown}
+                                            whileHover={{ scale: 1.05 }}
+                                            whileTap={{ scale: 0.95 }}
+                                        >
+                                            {isLabActive && (
+                                                <motion.span
+                                                    layoutId="active-nav-pill"
+                                                    className="absolute inset-0 rounded-full bg-accent/10 border border-accent/20"
+                                                    initial={false}
+                                                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                                                />
+                                            )}
+                                            <span className="relative z-10">{item.label}</span>
+                                            <i className={`fa fa-chevron-down text-[10px] relative z-10 transition-transform ${labsDropdown ? 'rotate-180' : ''}`} />
+                                        </motion.button>
+
+                                        <AnimatePresence>
+                                            {labsDropdown && (
+                                                <motion.div
+                                                    initial={{ opacity: 0, y: -8, scale: 0.95 }}
+                                                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                                                    exit={{ opacity: 0, y: -8, scale: 0.95 }}
+                                                    transition={{ duration: 0.15 }}
+                                                    className={`absolute ${isRTL ? 'right-0' : 'left-0'} top-full mt-2 w-72 rounded-2xl border shadow-2xl overflow-hidden z-50 p-2`}
+                                                    style={{ backgroundColor: 'var(--bg-secondary)', borderColor: 'var(--border-color)' }}
+                                                >
+                                                    {labItems.map(lab => (
+                                                        <a
+                                                            key={lab.href}
+                                                            href={lab.href}
+                                                            onClick={() => setLabsDropdown(false)}
+                                                            className={`flex items-start gap-3 p-2.5 rounded-xl transition ${
+                                                                activeSection === lab.id ? 'bg-accent/15 text-accent' : 'hover:bg-accent/10 text-secondary hover:text-primary'
+                                                            }`}
+                                                        >
+                                                            <div className="w-8 h-8 rounded-lg bg-accent/10 text-accent flex items-center justify-center shrink-0 mt-0.5">
+                                                                <i className={`fa ${lab.icon}`} />
+                                                            </div>
+                                                            <div className="flex-1 min-w-0">
+                                                                <div className="text-xs font-bold truncate">{lab.label}</div>
+                                                                <div className="text-[11px] text-muted truncate">{lab.desc}</div>
+                                                            </div>
+                                                        </a>
+                                                    ))}
+                                                </motion.div>
+                                            )}
+                                        </AnimatePresence>
+                                    </div>
+                                );
+                            }
+
+                            return (
+                                <motion.a
+                                    key={item.href}
+                                    href={item.href}
+                                    className={`relative rounded-full px-2.5 2xl:px-3 py-1.5 text-[13px] 2xl:text-sm font-semibold transition-colors ${
+                                        activeSection === item.id
+                                            ? 'text-accent'
+                                            : 'text-secondary hover:text-primary'
+                                    }`}
+                                    aria-current={activeSection === item.id ? 'page' : undefined}
+                                    whileHover={{ scale: 1.05 }}
+                                    whileTap={{ scale: 0.95 }}
+                                >
+                                    {activeSection === item.id && (
+                                        <motion.span
+                                            layoutId="active-nav-pill"
+                                            className="absolute inset-0 rounded-full bg-accent/10 border border-accent/20"
+                                            initial={false}
+                                            transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                                        />
+                                    )}
+                                    <span className="relative z-10">{item.label}</span>
+                                </motion.a>
+                            );
+                        })}
+                        <div className={`flex items-center gap-2 ${isRTL ? 'mr-2 pr-2 border-r' : 'ml-2 pl-2 border-l'}`} style={{ borderColor: 'var(--border-color)' }}>
+                            <motion.button
+                                type="button"
+                                onClick={toggleRecruiterMode}
+                                className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-bold transition-all border ${
+                                    recruiterMode 
+                                        ? 'bg-amber-500/20 text-amber-400 border-amber-500/50 shadow-sm shadow-amber-500/20' 
+                                        : 'text-secondary hover:text-primary border-accent/30 hover:border-accent/60 bg-white/5'
                                 }`}
-                                aria-current={activeSection === item.id ? 'page' : undefined}
+                                title={recruiterMode ? "Recruiter Fast-Track Active" : "Toggle Recruiter Fast-Track"}
                                 whileHover={{ scale: 1.05 }}
                                 whileTap={{ scale: 0.95 }}
                             >
-                                {activeSection === item.id && (
-                                    <motion.span
-                                        layoutId="active-nav-pill"
-                                        className="absolute inset-0 rounded-full bg-accent/10 border border-accent/20"
-                                        initial={false}
-                                        transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                                    />
-                                )}
-                                <span className="relative z-10">{item.label}</span>
-                            </motion.a>
-                        ))}
-                        <div className={`flex items-center gap-2 ${isRTL ? 'mr-2 pr-2 border-r' : 'ml-2 pl-2 border-l'}`} style={{ borderColor: 'var(--border-color)' }}>
+                                <i className={`fa ${recruiterMode ? 'fa-bolt text-amber-400' : 'fa-briefcase text-accent'}`} />
+                                <span className="hidden 2xl:inline">{recruiterMode ? 'Recruiter: ON' : 'Recruiter View'}</span>
+                                <span className="2xl:hidden">{recruiterMode ? '⚡ ON' : '⚡ View'}</span>
+                            </motion.button>
                             <motion.a
                                 href="/yahya_el_gzouli_cv_en.pdf"
                                 download
@@ -279,7 +421,24 @@ export default function Header() {
                     style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-color)' }}
                 >
                     <div className="flex flex-col gap-1 p-6 overflow-y-auto h-full">
-                        {navItems.map((item, i) => (
+                        <button
+                            type="button"
+                            onClick={toggleRecruiterMode}
+                            className={`w-full mb-3 flex items-center justify-between gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition border ${
+                                recruiterMode
+                                    ? 'bg-amber-500/20 text-amber-400 border-amber-500/50'
+                                    : 'text-secondary border-accent/30 bg-white/5'
+                            }`}
+                        >
+                            <span className="flex items-center gap-2">
+                                <i className={`fa ${recruiterMode ? 'fa-bolt text-amber-400' : 'fa-briefcase text-accent'}`} />
+                                <span>Recruiter Fast-Track</span>
+                            </span>
+                            <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${recruiterMode ? 'bg-amber-500/30 text-amber-300' : 'bg-white/10 text-muted'}`}>
+                                {recruiterMode ? 'ACTIVE' : 'OFF'}
+                            </span>
+                        </button>
+                        {allMobileNavItems.map((item, i) => (
                             <motion.a
                                 key={item.href}
                                 href={item.href}
@@ -291,7 +450,7 @@ export default function Header() {
                                         if (el) el.scrollIntoView({ behavior: 'smooth' });
                                     }, 150);
                                 }}
-                                className={`relative flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold transition-all ${
+                                className={`relative flex items-center gap-3 rounded-xl px-4 py-2 text-sm font-semibold transition-all ${
                                     activeSection === item.id
                                         ? 'text-accent bg-accent/10 border border-accent/20 shadow-sm'
                                         : 'text-secondary hover:text-primary hover:bg-white/5'
@@ -299,10 +458,10 @@ export default function Header() {
                                 aria-current={activeSection === item.id ? 'page' : undefined}
                                 initial={{ opacity: 0, x: isRTL ? 20 : -20 }}
                                 animate={open ? { opacity: 1, x: 0 } : {}}
-                                transition={{ delay: i * 0.03 + 0.1 }}
+                                transition={{ delay: i * 0.02 + 0.05 }}
                             >
                                 {activeSection === item.id && <span className={`absolute ${isRTL ? 'right-0 rounded-l-full' : 'left-0 rounded-r-full'} top-1/2 -translate-y-1/2 w-1 h-1/2 bg-accent`} />}
-                                {item.label}
+                                <span>{item.label}</span>
                             </motion.a>
                         ))}
                         <motion.div 
@@ -310,7 +469,7 @@ export default function Header() {
                             style={{ borderColor: 'var(--border-color)' }}
                             initial={{ opacity: 0 }}
                             animate={open ? { opacity: 1 } : {}}
-                            transition={{ delay: navItems.length * 0.03 + 0.2 }}
+                            transition={{ delay: allMobileNavItems.length * 0.03 + 0.2 }}
                         >
                             <a
                                 href="/yahya_el_gzouli_cv_en.pdf"

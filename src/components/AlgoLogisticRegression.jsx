@@ -12,6 +12,25 @@ function randomGaussian() {
   return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
 }
 
+function createLogisticRegressionPoints() {
+  const pts = [];
+  const centers = [
+    { x: CANVAS_WIDTH * 0.3, y: CANVAS_HEIGHT * 0.7, c: 0 },
+    { x: CANVAS_WIDTH * 0.7, y: CANVAS_HEIGHT * 0.3, c: 1 },
+  ];
+  
+  centers.forEach(center => {
+    for (let i = 0; i < 40; i++) {
+      pts.push({
+        x: Math.max(10, Math.min(CANVAS_WIDTH - 10, center.x + randomGaussian() * 50)),
+        y: Math.max(10, Math.min(CANVAS_HEIGHT - 10, center.y + randomGaussian() * 50)),
+        cls: center.c
+      });
+    }
+  });
+  return pts;
+}
+
 export default function AlgoLogisticRegression() {
   const canvasRef = useRef(null);
   
@@ -21,39 +40,18 @@ export default function AlgoLogisticRegression() {
   const [loss, setLoss] = useState(0);
   const [activeClass, setActiveClass] = useState(0);
 
-  const pointsRef = useRef([]);
+  const pointsRef = useRef(createLogisticRegressionPoints());
   // weights: w0, w1, b
   const weightsRef = useRef({ w0: 0, w1: 0, b: 0 });
   const reqRef = useRef();
 
   const generatePoints = useCallback(() => {
     setIsAutoRunning(false);
-    pointsRef.current = [];
-    
-    // Generate two separable blobs
-    const centers = [
-      { x: CANVAS_WIDTH * 0.3, y: CANVAS_HEIGHT * 0.7, c: 0 },
-      { x: CANVAS_WIDTH * 0.7, y: CANVAS_HEIGHT * 0.3, c: 1 },
-    ];
-    
-    centers.forEach(center => {
-      for (let i = 0; i < 40; i++) {
-        pointsRef.current.push({
-          x: Math.max(10, Math.min(CANVAS_WIDTH - 10, center.x + randomGaussian() * 50)),
-          y: Math.max(10, Math.min(CANVAS_HEIGHT - 10, center.y + randomGaussian() * 50)),
-          cls: center.c
-        });
-      }
-    });
-    
+    pointsRef.current = createLogisticRegressionPoints();
     weightsRef.current = { w0: 0, w1: 0, b: 0 };
     setIteration(0);
     setLoss(0);
   }, []);
-
-  useEffect(() => {
-    generatePoints();
-  }, [generatePoints]);
 
   const sigmoid = (z) => 1 / (1 + Math.exp(-z));
 

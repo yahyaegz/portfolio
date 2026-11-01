@@ -448,8 +448,11 @@ function SortingVisualizer() {
 
   const algoRef = useRef('bubble');
   const speedRef = useRef(5);
-  algoRef.current = algorithm;
-  speedRef.current = speed;
+
+  useEffect(() => {
+    algoRef.current = algorithm;
+    speedRef.current = speed;
+  }, [algorithm, speed]);
 
   const drawCanvas = useCallback(() => {
     const canvas = canvasRef.current;

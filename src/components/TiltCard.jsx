@@ -7,9 +7,10 @@ export default function TiltCard({
     tiltMax = 8,
     glowColor = 'rgba(16, 185, 129, 0.10)',
     glowSize = 500,
-    as: Component = motion.div,
+    as: ComponentTag = motion.div,
     ...rest
 }) {
+    const Component = ComponentTag;
     const ref = useRef(null);
     const [isHovered, setIsHovered] = useState(false);
 

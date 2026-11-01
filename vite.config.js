@@ -3,7 +3,6 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
     plugins: [react()],
-    server: { proxy: { '/api': 'http://localhost:5174' } },
     build: {
         chunkSizeWarningLimit: 1200,
         rollupOptions: {

@@ -1,3 +1,0 @@
-﻿# npm audit report
-
-found 0 vulnerabilities

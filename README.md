@@ -1,99 +1,86 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&height=220&text=Full%20Stack%20Developer&fontAlign=50&fontAlignY=40&color=0:0ea5e9,100:38bdf8&fontColor=ffffff"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&height=220&text=Yahya%20El%20Gzouli&fontAlign=50&fontAlignY=40&color=0:b74b4b,100:38bdf8&fontColor=ffffff"/>
 
-<img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=30&duration=3500&pause=1000&color=38BDF8&center=true&vCenter=true&width=750&lines=Hi+I'm+A+Full+Stack+Developer;I+Build+Modern+Web+Applications;Frontend+%2B+Backend+Engineer;Clean+Architecture+Advocate;Open+Source+Enthusiast"/>
-
-<img src="https://komarev.com/ghpvc/?username=YOURUSERNAME&label=Visitors&color=38bdf8&style=for-the-badge"/>
+<img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=24&duration=3500&pause=1000&color=38BDF8&center=true&vCenter=true&width=800&lines=AI+(ML%2FDL%2FNLP)+%26+Full-Stack+%2F+DevOps+Engineer;Distributed+Systems+%2B+Clean+Architecture;Interactive+Neural+Laboratories+%26+3D+Visuals;Seeking+6-Month+PFE+Internship+2027"/>
 
 </div>
 
 ---
 
-# 🚀 About The Project
+# 🚀 About The Portfolio
 
-A **modern developer portfolio** built with a **Vite + Tailwind frontend** and a **.NET Clean Architecture backend**.
+An interactive, high-performance developer portfolio built with **React 19**, **Vite**, **Tailwind CSS**, **Framer Motion**, and **Three.js / React Three Fiber**.
 
-It showcases projects, skills, and provides a contact system for recruiters and collaborators.
-
----
-
-# 🧠 Architecture
-
-```id="arch1"
-portfolio
-│
-├── frontend
-│   ├── components
-│   ├── pages
-│   ├── sections
-│   └── styles
-│
-```
+Combines production-grade software presentation with client-side interactive engineering labs:
+- 🧠 **AI Neural Lab**: Real-time 2D neural network backpropagation classifier, in-browser MNIST digit recognition, and genetic algorithm simulation.
+- 🔭 **Algorithm Observatory**: Real-time sorting and machine learning visualizers (K-Means, KNN, DBSCAN, SVM, Logistic Regression, Huffman coding, Conway's Game of Life).
+- 🕹️ **Developer Retro Arcade**: Interactive mini-games (Neo-Snake, Minimax AI Tic-Tac-Toe with Alpha-Beta decision telemetry, Bug Invaders).
+- ⚙️ **DevOps Mission Control**: Real-time simulated CI/CD pipeline, SonarQube quality gate, and Prometheus/Grafana container telemetry.
+- 🎨 **Code Canvas**: Interactive HTML5 Canvas generative shaders, fractal geometry, and particle physics.
+- 🎯 **Recruiter Fast-Track Mode**: Quick-switch mode designed for hiring managers to review core experience, case studies, and architecture in under 60 seconds.
 
 ---
 
 # 🛠 Tech Stack
 
-### Frontend
-
-<img src="https://skillicons.dev/icons?i=vite,js,html,css,tailwind" />
-
-### Backend
-
-<img src="https://skillicons.dev/icons?i=dotnet" />
-
-### Tools
-
-<img src="https://skillicons.dev/icons?i=git,github,vscode,postman" />
+### Core Frameworks & Libraries
+- **Frontend**: React 19, Vite, Tailwind CSS, Framer Motion
+- **3D & Graphics**: Three.js, React Three Fiber (`@react-three/fiber`), Drei (`@react-three/drei`), HTML5 Canvas
+- **Internationalization**: Multilingual support (English, Arabic, French, Spanish) with automated RTL layout handling
+- **Contact & Telemetry**: Web3Forms API, Vercel Speed Insights, Custom Core Web Vitals telemetry
 
 ---
 
-# ⚡ Features
+# 🚀 Installation & Local Development
 
-✨ Modern Portfolio UI
-📱 Fully Responsive Design
-⚡ Fast Vite Build System
-📩 Email Contact System
-🧱 Clean Architecture Backend
-🔒 Secure API Handling
+### 1. Clone the repository
 
----
-
-# 📸 Screenshots
-| Home | Projects | Contact |
-|------|----------|---------|
-| ![](public/hero.png) | ![](public/projects.png) | ![](public/contact.png) |
----
-
-# 🚀 Installation
-
-### Clone Repository
-
-```bash id="clone1"
-git clone https://github.com/YOURUSERNAME/portfolio.git
+```bash
+git clone https://github.com/Savagey7ya/portfolio.git
 cd portfolio
 ```
 
-### Install Frontend
+### 2. Install dependencies
 
-```bash id="front1"
+```bash
 npm install
+```
+
+### 3. Environment configuration
+
+Copy `.env.example` to `.env` and provide your Web3Forms access key:
+
+```bash
+cp .env.example .env
+```
+
+```env
+VITE_WEB3FORMS_ACCESS_KEY=your-access-key-here
+```
+
+### 4. Run development server
+
+```bash
 npm run dev
 ```
 
-### Run Backend
+### 5. Build for production
 
-```bash id="back1"
-dotnet run
+```bash
+npm run build
+```
+
+### 6. Linting
+
+```bash
+npm run lint
 ```
 
 ---
 
 <div align="center">
 
-⭐ If you like this project, give it a star!
-
-<img src="https://capsule-render.vercel.app/api?type=waving&height=120&section=footer&color=0:0ea5e9,100:38bdf8"/>
+Crafted with ❤️ by **Yahya El Gzouli** • [LinkedIn](https://www.linkedin.com/in/yahya-el-gzouli-99536b331) • [Portfolio](https://yahyaelgzouli.engineer)
 
 </div>
