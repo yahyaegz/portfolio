@@ -2,40 +2,37 @@ import heroImg from './assets/main.jpg';
 
 export const profile = {
     name: 'Yahya El Gzouli',
-    title: 'Full-Stack Developer | Computer Engineering Student | DevOps Learner',
-    subtitle: 'Oujda, Morocco | Age: 23 | +212 654495827',
+    title: 'Final-Year Engineering Student — Artificial Intelligence (ML/DL/NLP) & Full-Stack / DevOps',
+    subtitle: 'Oujda, Morocco | +212 654 495 827 | yahyaegz@gmail.com',
     avatar: heroImg,
     social: {
         linkedin: 'https://www.linkedin.com/in/yahya-el-gzouli-99536b331',
-        github: 'https://github.com/yahyaegz',
+        github: 'https://github.com/Savagey7ya',
         twitter: 'https://x.com/YahyaEgz?t=1w_Suv18laykjv_2GtumTQ&s=09',
         instagram: 'https://www.instagram.com/shadowy7ya',
     },
-    summary: `Full-Stack Developer and Computer Engineering student focused on building modern web applications and learning real-world DevOps workflows, including CI/CD automation, containerized deployment, code quality analysis, and monitoring.`,
+    summary: `Final-year Computer Engineering student at EHEI, combining dual expertise in Artificial Intelligence (ML, DL, NLP) and Full-Stack / DevOps Engineering. Experienced in designing distributed architectures (Microservices, Clean Architecture, DDD), performance optimization (25% reduction in SQL latency, +30% execution speed), and CI/CD automation in Agile/Scrum environments. Seeking a 6-month End-of-Studies Internship (PFE) starting February 2027 to design scalable AI and software solutions.`,
 };
 
 export const topSkills = [
-    'Full-Stack Development',
-    'RESTful API Design',
-    'DevOps / CI/CD Workflows',
+    'Artificial Intelligence (ML/DL/NLP)',
+    'Full-Stack & Microservices Architecture',
+    'DevOps CI/CD & Observability',
 ];
 
 export const coreCompetencies = [
-    'Full-Stack Development',
-    'RESTful API Design',
-    'ASP.NET Core',
-    'Database Optimization',
-    'JWT Authentication',
-    'Cloud Deployment (AWS & Azure)',
-    'Agile Collaboration',
-    'Version Control (Git)',
-    'Machine Learning & AI',
-    'Deep Learning & Neural Networks',
-    'Data Analysis & Visualization',
-    'Natural Language Processing',
-    'Containerized Deployment',
-    'CI/CD Automation',
-    'Monitoring & Observability',
+    'Artificial Intelligence & Machine Learning',
+    'Deep Learning, Transformers & LLMs',
+    'Natural Language Processing (NLP)',
+    'Full-Stack Web & Mobile Development',
+    'Distributed Systems & Microservices',
+    'Clean Architecture & Domain-Driven Design (DDD)',
+    'RESTful & Asynchronous API Design',
+    'Database Modeling & SQL Optimization',
+    'DevOps & CI/CD Pipelines (Jenkins, GitHub Actions)',
+    'Containerization & Orchestration (Docker, Ansible)',
+    'System Observability & Monitoring (Prometheus, Grafana, SonarQube)',
+    'Agile/Scrum, GitFlow & Code Review',
 ];
 
 export const certifications = [
@@ -129,6 +126,33 @@ export const certifications = [
                 credentialUrl: 'https://www.coursera.org/verify/IXA9RNJY9YV1',
                 icon: 'js',
                 brand: true
+            }
+        ]
+    },
+    {
+        category: 'IBM',
+        items: [
+            {
+                name: 'IBM Python for Data Science, AI & Development',
+                issued: '2026',
+                type: 'Professional Certificate / Course',
+                skills: ['Python', 'Data Science', 'Artificial Intelligence', 'Data Analysis', 'Pandas', 'NumPy'],
+                credentialUrl: '#',
+                icon: 'python',
+                brand: true
+            }
+        ]
+    },
+    {
+        category: 'Code Alpha',
+        items: [
+            {
+                name: 'Code Alpha Artificial Intelligence Internship Certificate',
+                issued: 'Jul 2026',
+                type: 'AI Internship & Project Completion',
+                skills: ['Machine Learning', 'Deep Learning', 'Python', 'Feature Engineering', 'Model Deployment'],
+                credentialUrl: '#',
+                icon: 'brain'
             }
         ]
     },
@@ -238,182 +262,276 @@ export const certifications = [
 ];
 
 export const services = [
-    { icon: 'code', title: 'Full-Stack Development', text: 'Building scalable web applications with React, Node.js, and ASP.NET Core.' },
-    { icon: 'database', title: 'Database Design & Optimization', text: 'Optimized SQL queries and database indexing for superior performance.' },
-    { icon: 'shield-alt', title: 'Secure Authentication', text: 'Implementing JWT-based authentication and secure API protection.' },
-    { icon: 'brain', title: 'Machine Learning Solutions', text: 'Developing ML models, deep learning solutions, and AI-powered applications using TensorFlow and Python.' },
-    { icon: 'chart-line', title: 'Data Analytics', text: 'Comprehensive data analysis, visualization, and insights generation for informed decision-making.' },
-    { icon: 'cube', title: 'Neural Networks & Deep Learning', text: 'Building custom neural networks for computer vision, NLP, and predictive analytics.' },
+    { icon: 'brain', title: 'Artificial Intelligence & Deep Learning', text: 'Designing, training, and fine-tuning sequence models, Transformers, LLMs, and neural inference pipelines in PyTorch and Python.' },
+    { icon: 'code', title: 'Full-Stack & Mobile Development', text: 'Architecting scalable web and mobile applications with React 18, Next.js, React Native, TypeScript, and modern styling.' },
+    { icon: 'server', title: 'Backend & Microservices Architecture', text: 'Building enterprise REST APIs and distributed microservices with Spring Boot, .NET 8 / ASP.NET Core, FastAPI, Symfony, and Node.js.' },
+    { icon: 'diagram-project', title: 'DevOps & CI/CD Automation', text: 'Containerizing stacks with Docker, setting up multi-stage Jenkins & GitHub Actions pipelines, and automating Ansible deployments.' },
+    { icon: 'chart-line', title: 'Observability & Monitoring', text: 'Implementing live Prometheus metrics, Grafana dashboards, Node Exporter, and SonarQube automated code quality gates.' },
+    { icon: 'database', title: 'Database Optimization & ORM', text: 'Optimizing high-concurrency schemas, indexing, atomic locks, and ORMs with PostgreSQL, MySQL, Prisma, Hibernate JPA, and EF Core.' },
 ];
 
 export const skills = [
     {
         category: 'Programming Languages',
         items: [
+            { icon: 'python', title: 'Python 3', brand: true },
+            { icon: 'java', title: 'Java', brand: true },
+            { icon: 'code', title: 'C# / .NET 8' },
             { icon: 'js', title: 'JavaScript (ES6+)', brand: true },
             { icon: 'js-square', title: 'TypeScript', brand: true },
-            { icon: 'python', title: 'Python', brand: true },
-            { icon: 'java', title: 'Java', brand: true },
+            { icon: 'php', title: 'PHP', brand: true },
             { icon: 'code', title: 'C' },
             { icon: 'code', title: 'C++' },
-            { icon: 'code', title: 'C# / .NET / ASP.NET Core' },
             { icon: 'database', title: 'SQL' },
         ]
     },
     {
-        category: 'Frontend Development',
+        category: 'Frontend & Mobile',
         items: [
-            { icon: 'react', title: 'React.js', brand: true },
+            { icon: 'react', title: 'React 18', brand: true },
             { icon: 'react', title: 'Next.js', brand: true },
+            { icon: 'mobile-screen-button', title: 'React Native' },
+            { icon: 'code', title: 'Tailwind CSS' },
+            { icon: 'paintbrush', title: 'HTML5 Canvas' },
+            { icon: 'volume-high', title: 'WebAudio API' },
             { icon: 'html5', title: 'HTML5', brand: true },
             { icon: 'css3-alt', title: 'CSS3', brand: true },
-            { icon: 'code', title: 'Tailwind CSS' },
-            { icon: 'code', title: 'Bootstrap' },
+            { icon: 'bootstrap', title: 'Bootstrap', brand: true },
         ]
     },
     {
-        category: 'Backend Development',
+        category: 'Backend & Architecture',
         items: [
-            { icon: 'node', title: 'Node.js', brand: true },
-            { icon: 'code', title: 'Express.js' },
-            { icon: 'code', title: 'RESTful APIs' },
-            { icon: 'lock', title: 'JWT Authentication' },
+            { icon: 'leaf', title: 'Spring Boot & Cloud' },
+            { icon: 'shield-halved', title: 'Spring Security' },
+            { icon: 'code', title: 'ASP.NET Core / .NET 8' },
+            { icon: 'bolt', title: 'FastAPI' },
+            { icon: 'node', title: 'Node.js & Express', brand: true },
+            { icon: 'symfony', title: 'Symfony', brand: true },
+            { icon: 'network-wired', title: 'Microservices Architecture' },
+            { icon: 'cubes', title: 'Clean Architecture & DDD' },
+            { icon: 'code', title: 'RESTful APIs & JWT' },
         ]
     },
     {
-        category: 'Databases',
+        category: 'Databases & ORM',
         items: [
             { icon: 'database', title: 'PostgreSQL' },
             { icon: 'database', title: 'MySQL' },
+            { icon: 'layer-group', title: 'Prisma ORM' },
+            { icon: 'database', title: 'Hibernate JPA' },
+            { icon: 'code', title: 'Entity Framework Core' },
+            { icon: 'gauge-high', title: 'SQL Optimization & Indexing' },
             { icon: 'leaf', title: 'MongoDB' },
         ]
     },
     {
-        category: 'Tools & Cloud',
-        items: [
-            { icon: 'github', title: 'Git & GitHub', brand: true },
-            { icon: 'docker', title: 'Docker', brand: true },
-            { icon: 'linux', title: 'Linux', brand: true },
-            { icon: 'aws', title: 'AWS', brand: true },
-            { icon: 'microsoft', title: 'Microsoft Azure', brand: true },
-            { icon: 'rocket', title: 'Vercel, Render & Netlify' },
-            { icon: 'code', title: 'Postman & Swagger' },
-        ]
+        category: 'DevOps & Observability',
+        groups: [
+            {
+                label: 'DevOps & CI/CD Pipelines',
+                items: [
+                    { icon: 'docker', title: 'Docker & Docker Compose', brand: true },
+                    { icon: 'jenkins', title: 'Jenkins (8-Stage CI/CD)', brand: true },
+                    { icon: 'github', title: 'GitHub Actions', brand: true },
+                    { icon: 'server', title: 'Ansible Orchestration' },
+                    { icon: 'git-alt', title: 'Git & GitFlow', brand: true },
+                ],
+            },
+            {
+                label: 'Code Quality & Architecture',
+                items: [
+                    { icon: 'magnifying-glass-chart', title: 'SonarQube Quality Gate' },
+                    { icon: 'code', title: 'Sonar Scanner' },
+                    { icon: 'check-double', title: 'SOLID & Clean Code' },
+                    { icon: 'vials', title: 'Automated Unit Testing' },
+                ],
+            },
+            {
+                label: 'Monitoring & Observability',
+                items: [
+                    { icon: 'chart-line', title: 'Prometheus Metrics' },
+                    { icon: 'gauge-high', title: 'Grafana Dashboards' },
+                    { icon: 'microchip', title: 'Node Exporter' },
+                    { icon: 'bell', title: 'System Telemetry & Alerts' },
+                ],
+            },
+            {
+                label: 'Infrastructure & Reverse Proxy',
+                items: [
+                    { icon: 'network-wired', title: 'NGINX Reverse Proxy' },
+                    { icon: 'linux', title: 'Linux / Ubuntu Server', brand: true },
+                    { icon: 'desktop', title: 'VMware DevOps Lab' },
+                ],
+            },
+        ],
     },
     {
         category: 'Machine Learning & AI',
         items: [
-            { icon: 'python', title: 'Python (ML/Data Science)', brand: true },
+            { icon: 'fire', title: 'PyTorch' },
+            { icon: 'brain', title: 'Deep Learning & Neural Networks' },
+            { icon: 'comments', title: 'NLP, LLMs & Transformers' },
+            { icon: 'chart-line', title: 'Scikit-Learn' },
+            { icon: 'gear', title: 'Feature Engineering & Tuning' },
             { icon: 'code', title: 'TensorFlow & Keras' },
-            { icon: 'brain', title: 'Deep Learning' },
-            { icon: 'chart-line', title: 'Data Analysis & Visualization' },
-            { icon: 'cube', title: 'Neural Networks' },
-            { icon: 'code', title: 'Natural Language Processing' },
+            { icon: 'chart-pie', title: 'Data Analysis & Visualization' },
+            { icon: 'robot', title: 'Industrialized REST Inference' },
         ]
     },
     {
-        category: 'DevOps / CI/CD / Monitoring',
-        groups: [
-            {
-                label: 'DevOps & CI/CD',
-                items: [
-                    { icon: 'docker', title: 'Docker', brand: true },
-                    { icon: 'docker', title: 'Docker Compose', brand: true },
-                    { icon: 'jenkins', title: 'Jenkins', brand: true },
-                    { icon: 'code-branch', title: 'CI/CD Pipelines' },
-                    { icon: 'github', title: 'Git / GitHub', brand: true },
-                    { icon: 'server', title: 'Ansible' },
-                ],
-            },
-            {
-                label: 'Code Quality',
-                items: [
-                    { icon: 'magnifying-glass-chart', title: 'SonarQube' },
-                    { icon: 'code', title: 'Sonar Scanner' },
-                ],
-            },
-            {
-                label: 'Monitoring',
-                items: [
-                    { icon: 'chart-line', title: 'Prometheus' },
-                    { icon: 'gauge-high', title: 'Grafana' },
-                    { icon: 'microchip', title: 'Node Exporter' },
-                ],
-            },
-            {
-                label: 'Infrastructure',
-                items: [
-                    { icon: 'network-wired', title: 'NGINX Reverse Proxy' },
-                    { icon: 'linux', title: 'Linux / Ubuntu', brand: true },
-                    { icon: 'database', title: 'PostgreSQL' },
-                    { icon: 'desktop', title: 'VMware / Local DevOps Lab' },
-                ],
-            },
-        ],
+        category: 'Tools & Methodologies',
+        items: [
+            { icon: 'people-group', title: 'Agile / Scrum Ceremonies' },
+            { icon: 'github', title: 'Git & GitHub', brand: true },
+            { icon: 'aws', title: 'AWS Cloud', brand: true },
+            { icon: 'microsoft', title: 'Microsoft Azure', brand: true },
+            { icon: 'rocket', title: 'Vercel, Render & Netlify' },
+            { icon: 'code', title: 'Postman & Swagger API Docs' },
+        ]
     },
 ];
 
 export const education = [
-    { icon: 'fa-graduation-cap', period: '2023 – Present', text: 'EHEI Oujda — Computer Engineering (Bac+4)' },
-    { icon: 'fa-book', period: '2020 – 2022', text: 'Preparatory Classes — Omar Bn Abdelaziz, Oujda' },
-    { icon: 'fa-certificate', period: '2020', text: 'Baccalaureate in Electrical Science & Technology' },
+    { icon: 'fa-graduation-cap', period: '2023 – Present', text: 'State Engineering Degree in Computer Engineering (Final Year) — EHEI Oujda' },
+    { icon: 'fa-book', period: '2020 – 2022', text: 'Preparatory Classes for Engineering Schools (CPGE MP: Math & Physics) — Lycée Omar Ibn Abdelaziz' },
+    { icon: 'fa-certificate', period: '2020', text: 'Baccalaureate in Electrical Science & Technology — Lycée Technique' },
 ];
 
 export const experience = [
     {
-        company: 'Cactus Leather London',
-        role: 'Software Engineer / Full-Stack Developer (Freelance)',
-        period: '2026',
+        company: 'Agence Digitale FCPO',
+        role: 'Software Engineering & Project Management Intern',
+        period: '06/2026 – Present',
+        location: 'Oujda, Morocco',
+        link: '#',
+        summary: 'Architected and deployed modular web and mobile applications using React, Symfony, and React Native following SOLID and Clean Architecture principles. Led Agile/Scrum ceremonies, conducted code reviews under GitFlow, and automated CI/CD pipelines with unit testing and Docker containerization.',
+        highlights: [
+            'Architected and deployed modular web and mobile applications using React, Symfony, and React Native following SOLID and Clean Architecture principles',
+            'Led Agile/Scrum ceremonies, conducted code reviews under GitFlow',
+            'Automated CI/CD pipelines with unit testing and Docker containerization',
+        ],
+    },
+    {
+        company: 'Code Alpha',
+        role: 'Artificial Intelligence Intern',
+        period: '06/2026 – 07/2026',
         location: 'Remote',
+        link: '#',
+        summary: 'Designed, trained, and evaluated Machine Learning and Deep Learning models in Python for analytical and predictive data stream processing. Performed feature engineering, hyperparameter tuning, and industrialized inference pipelines exposed via REST APIs.',
+        highlights: [
+            'Designed, trained, and evaluated Machine Learning and Deep Learning models in Python for analytical and predictive data stream processing',
+            'Performed feature engineering, hyperparameter tuning, and industrialized inference pipelines exposed via REST APIs',
+        ],
+    },
+    {
+        company: 'Cactus Leather London',
+        role: 'Full-Stack Software Engineer',
+        period: '05/2026 – 06/2026',
+        location: 'London, UK / Remote',
         link: 'https://www.cactusleatherlondon.com/',
         certificateUrl: '/cactus_leather_certificate.pdf',
-        summary: 'Designed and built a responsive e-commerce website on Wix with a high-end "dark luxury" visual identity for a Moroccan artisanal leather brand based in London. Managed full store architecture, SEO optimization, and brand content strategy.',
+        summary: 'Integrated secure multi-currency payment gateways (resilient transactional webhook handling) and strengthened financial workflow security. Optimized technical SEO, application rendering, and Core Web Vitals, reducing initial load time and improving user retention.',
         highlights: [
-            'Designed and structured a responsive e-commerce site on Wix with a high-end "dark luxury" visual identity',
-            'Configured store architecture: product categories, payment gateways, and shipping settings',
-            'Optimized SEO with proper heading hierarchy (H1, H2, H3), keyword optimization, meta descriptions, and alt texts',
-            'Crafted brand content showcasing Moroccan craftsmanship and London heritage, and configured the domain name',
+            'Integrated secure multi-currency payment gateways (resilient transactional webhook handling) and strengthened financial workflow security',
+            'Optimized technical SEO, application rendering, and Core Web Vitals, reducing initial load time and improving user retention',
+            'Designed and structured high-end "dark luxury" e-commerce store architecture and brand content strategy',
         ],
     },
     {
         company: 'Codveda Technologies',
-        role: 'Full-Stack Development Intern',
-        period: 'Apr 2026 – May 2026',
-        location: 'Remote',
+        role: 'Full-Stack Developer Intern',
+        period: '03/2026 – 04/2026',
+        location: 'India / Remote',
         link: '#',
-        summary: 'Selected as a Full Stack Development Intern at Codveda Technologies, working on real-world full-stack web development tasks including building REST APIs, developing frontend interfaces, integrating databases, and implementing authentication systems.',
+        summary: 'Developed dynamic interfaces using React 18 interfaced with secure Node.js / Express REST APIs and modeled relational schemas in PostgreSQL.',
         highlights: [
-            'Working on real-world full-stack web development tasks',
-            'Developing front-end and back-end components',
-            'Integrating APIs and optimizing application performance',
-            'Building scalable and user-friendly web applications',
-            'Collaborating remotely while delivering project tasks within deadlines',
+            'Developed dynamic interfaces using React 18 interfaced with secure Node.js / Express REST APIs',
+            'Modeled relational schemas and optimized SQL database queries in PostgreSQL',
+            'Implemented secure authentication and state management for web features',
         ],
     },
     {
-        company: 'AIR BABOUCHE',
-        role: 'Full-Stack Engineer',
-        period: 'Apr 2025 – May 2025',
-        location: 'Oujda, Morocco',
+        company: 'AirBabouche & My Rock Attitude',
+        role: 'Freelance Full-Stack Developer',
+        period: '04/2025 – 05/2025',
+        location: 'Morocco',
         link: 'https://www.airbabouche.com/',
-        summary: 'Developed and deployed a full-stack e-commerce platform using React, Node.js, and REST APIs, increasing user engagement by 30%. Designed and implemented 10+ RESTful API endpoints, reducing response time by 25%. Optimized SQL queries and database indexing, improving overall system performance by 20%. Implemented secure JWT-based authentication, protecting 100% of restricted routes.',
+        summary: 'Architected a React / Node.js platform (+30% performance), implemented RBAC/JWT access control, and reduced SQL latency by 25% via indexing.',
         highlights: [
-            'Built full-stack e-commerce platform with React & Node.js',
-            'Designed 10+ RESTful API endpoints',
-            'Reduced response time by 25%',
-            'Improved system performance by 20%',
-            'Implemented secure JWT authentication',
+            'Architected a React / Node.js platform (+30% performance)',
+            'Implemented RBAC/JWT access control protecting 100% of restricted routes',
+            'Reduced SQL latency by 25% via indexing and schema query optimization',
+            'Designed and deployed 10+ scalable RESTful API endpoints',
         ],
     },
 ];
 
 export const projects = [
     {
-        title: 'Cliniko - AI Healthcare SaaS Platform',
-        description: 'SaaS platform for clinic management including patient records, appointment scheduling and AI-powered intelligent search. Built with Next.js, PostgreSQL, and AI integration.',
-        tech: ['Next.js', 'React', 'Node.js', 'PostgreSQL', 'Tailwind', 'REST API', 'JWT', 'AI'],
+        title: 'AI Maestro: Deep Learning Neural Symphony Engine',
+        description: 'Trained a sequence-to-sequence Transformer model from scratch in PyTorch on the MAESTRO dataset to synthesize polyphonic MIDI arrangements. Built an asynchronous FastAPI backend coupled with a real-time 60 FPS spectral visualizer using React 18, WebAudio API, and HTML5 Canvas.',
+        tech: ['Python', 'PyTorch', 'FastAPI', 'React 18', 'WebAudio', 'HTML5 Canvas', 'Transformers'],
+        link: '#',
+        icon: 'music',
+        type: 'project',
+        keyFeatures: [
+            'Sequence-to-sequence Transformer model trained from scratch in PyTorch on MAESTRO dataset',
+            'Asynchronous FastAPI inference engine for low-latency polyphonic MIDI arrangement synthesis',
+            'Real-time 60 FPS spectral audio visualizer built with React 18, WebAudio API, and HTML5 Canvas',
+            'Interactive client-side playback, frequency spectrum rendering, and algorithmic MIDI sequencing',
+        ],
+    },
+    {
+        title: 'SpotFinder: Microservices Parking SaaS',
+        description: 'Developed a microservices telemetry platform combining Node.js and Spring Boot to manage real-time reservations and atomic locks. Deployed a containerized architecture (Docker Compose) behind an NGINX reverse proxy with automated GitHub Actions CI/CD workflows.',
+        tech: ['Node.js', 'Spring Boot', 'React 18', 'Prisma', 'PostgreSQL', 'Docker', 'NGINX', 'GitHub Actions'],
+        link: '#',
+        icon: 'car',
+        type: 'project',
+        keyFeatures: [
+            'Distributed microservices architecture combining Node.js (telemetry) and Spring Boot (business domain)',
+            'Atomic locks and concurrency controls preventing race conditions in real-time parking reservations',
+            'Containerized multi-service deployment with Docker Compose behind an NGINX reverse proxy',
+            'Automated CI/CD workflows via GitHub Actions for automated testing and image deployment',
+        ],
+    },
+    {
+        title: 'Cliniko: Hospital & Medical Practice Platform',
+        description: 'Designed a hospital management system using Spring Boot / .NET 8 and Next.js featuring multi-role JWT authentication, scheduling, and medical auditing. Implemented following Clean Architecture and Domain-Driven Design (DDD) principles with Hibernate JPA / EF Core and PostgreSQL.',
+        tech: ['Spring Boot', 'Spring Security', '.NET 8', 'Next.js', 'PostgreSQL', 'Hibernate JPA', 'EF Core', 'Clean Architecture', 'DDD'],
         link: '#',
         icon: 'hospital',
+        type: 'project',
+        keyFeatures: [
+            'Dual enterprise backends implemented with Spring Boot (Spring Security) and .NET 8 / ASP.NET Core',
+            'Engineered following Clean Architecture and Domain-Driven Design (DDD) principles',
+            'Multi-role JWT authentication, fine-grained RBAC, patient scheduling, and medical auditing',
+            'Robust data layer with Hibernate JPA, Entity Framework Core, and PostgreSQL',
+        ],
+    },
+    {
+        title: 'Multi-Stage DevOps CI/CD & Observability Platform',
+        description: 'Configured an 8-stage CI/CD pipeline in Jenkins integrating SonarQube Quality Gate, Docker containerization, and Ansible orchestration. Monitored container metrics, alerts, and system high availability in real time via Prometheus and Grafana.',
+        longDescription: 'Built a full-stack task manager with React, Node.js, Express, and PostgreSQL, then containerized it with Docker and Docker Compose. Added NGINX as a reverse proxy, Jenkins for CI/CD, SonarQube for code quality analysis, Ansible for deployment automation, and Prometheus/Grafana with Node Exporter for monitoring.',
+        tech: ['Docker', 'Jenkins', 'Ansible', 'SonarQube', 'Prometheus', 'Grafana', 'NGINX', 'Linux', 'React', 'Node.js', 'PostgreSQL'],
+        link: '#',
+        githubUrl: 'https://github.com/yahyaegz/advanced-devops-sonarqube',
+        localNote: 'Local DevOps lab project running inside a VMware Ubuntu environment.',
+        image: '/projects/advanced-devops/jenkins-pipeline.png',
+        screenshots: [
+            { title: 'Jenkins successful pipeline', src: '/projects/advanced-devops/jenkins-pipeline.png' },
+            { title: 'SonarQube dashboard', src: '/projects/advanced-devops/sonarqube-dashboard.png' },
+            { title: 'Docker containers status', src: '/projects/advanced-devops/grafana-dashboard.png' },
+        ],
+        keyFeatures: [
+            '8-stage Jenkins CI/CD pipeline with automated testing and build artifact creation',
+            'SonarQube code quality gate enforcing zero critical security flaws',
+            'Docker Compose multi-container stack orchestrated via Ansible automation',
+            'Real-time system telemetry and high-availability dashboards via Prometheus & Grafana',
+            'NGINX reverse proxy routing and SSL/TLS termination',
+        ],
+        icon: 'diagram-project',
         type: 'project',
     },
     {
@@ -448,53 +566,24 @@ export const projects = [
         icon: 'heart',
         type: 'project',
     },
-    {
-        title: 'Advanced DevOps CI/CD & Code Quality Platform',
-        description: 'A complete local DevOps lab project demonstrating CI/CD automation, containerized deployment, code quality analysis, reverse proxy configuration, monitoring, and deployment automation.',
-        longDescription: 'Built a full-stack task manager with React, Node.js, Express, and PostgreSQL, then containerized it with Docker and Docker Compose. Added NGINX as a reverse proxy, Jenkins for CI/CD, SonarQube for code quality analysis, Ansible for deployment automation, and Prometheus/Grafana with Node Exporter for monitoring.',
-        tech: ['React', 'Vite', 'Node.js', 'Express.js', 'PostgreSQL', 'Docker', 'Docker Compose', 'NGINX', 'Jenkins', 'SonarQube', 'Ansible', 'Prometheus', 'Grafana', 'Linux'],
-        link: '#',
-        githubUrl: 'https://github.com/yahyaegz/advanced-devops-sonarqube',
-        localNote: 'Local DevOps lab project running inside a VMware Ubuntu environment.',
-        image: '/projects/advanced-devops/jenkins-pipeline.png',
-        screenshots: [
-            { title: 'Jenkins successful pipeline', src: '/projects/advanced-devops/jenkins-pipeline.png' },
-            { title: 'SonarQube dashboard', src: '/projects/advanced-devops/sonarqube-dashboard.png' },
-            { title: 'Docker containers status', src: '/projects/advanced-devops/grafana-dashboard.png' },
-        ],
-        keyFeatures: [
-            'React frontend and Node.js backend API',
-            'PostgreSQL database with initialization script',
-            'NGINX reverse proxy',
-            'Docker Compose multi-container stack',
-            'Jenkins CI/CD pipeline',
-            'Backend test and frontend build stages',
-            'SonarQube code quality analysis',
-            'Docker image build and deployment',
-            'Prometheus and Grafana monitoring',
-            'Ansible deployment automation',
-            'Health check after deployment',
-        ],
-        icon: 'diagram-project',
-        type: 'project',
-    },
 ];
 
 export const testimonials = [
     { quote: 'Yahya delivered exceptional results on our e-commerce platform. His technical expertise and attention to detail were outstanding.', author: 'AIR BABOUCHE Team', stars: 5 },
+    { quote: 'Impressive full-stack capabilities and problem-solving skills. Delivered features ahead of schedule with high code quality.', author: 'My Rock Attitude', stars: 5 },
     { quote: 'Professional, efficient, and dedicated to excellence. A valuable asset to any development team.', author: 'Satisfied Client', stars: 5 },
 ];
 
 export const contactInfo = {
     email: 'yahyaegz@gmail.com',
-    phone: '+212 654495827',
+    phone: '+212 654 495 827',
     linkedin: 'https://www.linkedin.com/in/yahya-el-gzouli-99536b331',
-    github: 'https://github.com/yahyaegz',
+    github: 'https://github.com/Savagey7ya',
 };
 
 export const languages = [
     { language: 'Arabic', level: 'Native' },
-    { language: 'English', level: 'Conversational' },
-    { language: 'French', level: 'Conversational' },
+    { language: 'French', level: 'Fluent / Bilingual' },
+    { language: 'English', level: 'Professional & Technical' },
     { language: 'Spanish', level: 'Basic' },
 ];

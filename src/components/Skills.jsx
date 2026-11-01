@@ -145,7 +145,15 @@ export default function Skills() {
                                     <motion.div
                                         className="bg-gradient-to-r from-accent to-cyan-400 h-2 rounded-full"
                                         initial={{ width: 0 }}
-                                        whileInView={{ width: ['Native', 'لغة أم', 'Natif', 'Nativo'].includes(lang.level) ? '100%' : ['Conversational', 'محادثة', 'Conversationnel', 'Conversacional'].includes(lang.level) ? '75%' : '50%' }}
+                                        whileInView={{
+                                            width: ['Native', 'لغة أم', 'Natif', 'Nativo', 'Fluent / Bilingual', 'Courant / Bilingue', 'طلاقة / ثنائية لغوية', 'Fluido / Bilingüe', 'Langue maternelle'].some(l => (lang.level || '').includes(l))
+                                                ? '100%'
+                                                : ['Professional & Technical', 'Professionnel et technique', 'احترافية وتقنية', 'Profesional y técnico'].some(l => (lang.level || '').includes(l))
+                                                ? '90%'
+                                                : ['Conversational', 'محادثة', 'Conversationnel', 'Conversacional'].some(l => (lang.level || '').includes(l))
+                                                ? '75%'
+                                                : '50%'
+                                        }}
                                         viewport={{ once: false }}
                                         transition={{ duration: 1, delay: index * 0.15 }}
                                     />

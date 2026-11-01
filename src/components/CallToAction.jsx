@@ -50,7 +50,7 @@ export default function CallToAction() {
                             <i className="fa fa-arrow-right" />
                         </motion.a>
                         <motion.a
-                            href="https://github.com/yahyaegz"
+                            href="https://github.com/Savagey7ya"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-2 rounded-full border-2 border-accent/50 px-8 py-3 font-semibold text-accent hover:border-accent hover:bg-accent/10 transition"

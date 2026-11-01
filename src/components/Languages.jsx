@@ -27,7 +27,14 @@ export default function Languages() {
                                 <div
                                     className="bg-gradient-to-r from-accent to-cyan-400 h-2 rounded-full transition-all duration-500"
                                     style={{
-                                        width: lang.level === 'Native' ? '100%' : lang.level === 'Conversational' ? '75%' : '50%',
+                                        width:
+                                            ['Native', 'Fluent / Bilingual', 'Courant / Bilingue', 'طلاقة / ثنائية لغوية', 'Fluido / Bilingüe', 'لغة أم', 'Langue maternelle', 'Nativo'].some(l => lang.level.includes(l))
+                                                ? '100%'
+                                                : ['Professional & Technical', 'Professionnel et technique', 'احترافية وتقنية', 'Profesional y técnico'].some(l => lang.level.includes(l))
+                                                ? '90%'
+                                                : ['Conversational', 'محادثة', 'Conversationnel', 'Conversacional'].some(l => lang.level.includes(l))
+                                                ? '75%'
+                                                : '50%',
                                     }}
                                 />
                             </div>

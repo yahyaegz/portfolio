@@ -4,6 +4,46 @@ import { useLanguage } from '../context/LanguageContext';
 
 const CASE_STUDY_DATA = {
     en: {
+        "AI Maestro: Deep Learning Neural Symphony Engine": {
+            problem: "Algorithmic polyphonic music synthesis requires capturing high-dimensional temporal dependencies and multi-voice coordination across pitch, duration, and velocity. Existing generative models often lack responsive real-time browser playback and visual telemetry for creative audio practitioners.",
+            role: "Lead Machine Learning & Full-Stack Engineer. Preprocessed the MAESTRO dataset, trained a sequence-to-sequence Transformer architecture from scratch in PyTorch, developed an asynchronous FastAPI serving backend, and built a 60 FPS real-time spectral visualizer with React 18, WebAudio API, and HTML5 Canvas.",
+            architecture: "PyTorch Transformer model trained on tokenized MIDI arrangements. An asynchronous FastAPI inference gateway delivers low-latency MIDI streams to a React 18 frontend, which converts events into WebAudio polyphony and renders real-time audio waveforms on an HTML5 Canvas.",
+            metrics: [
+                { label: "Visualizer Frame Rate", value: "60 FPS" },
+                { label: "Transformer Architecture", value: "Seq-to-Seq PyTorch" },
+                { label: "Inference Latency", value: "< 140ms" }
+            ]
+        },
+        "SpotFinder: Microservices Parking SaaS": {
+            problem: "Smart city parking platforms frequently suffer from severe concurrency bottlenecks, including race conditions during simultaneous stall reservations, booking timeouts, and monolithic failure cascades during peak hours.",
+            role: "Microservices Architect & DevOps Implementer. Designed decoupled microservices combining Node.js for real-time telemetry and Spring Boot for core business and reservation logic. Engineered distributed atomic locks to eliminate booking race conditions, and established automated GitHub Actions CI/CD workflows.",
+            architecture: "Decoupled microservices architecture: Node.js telemetry gateway and Spring Boot domain application interfaced with PostgreSQL via Prisma ORM and Hibernate. Deployed in a multi-container Docker Compose stack behind an NGINX reverse proxy with automated GitHub Actions testing and deployment.",
+            metrics: [
+                { label: "Reservation Race Conditions", value: "0% (Atomic Locks)" },
+                { label: "Container Orchestration", value: "Docker Compose" },
+                { label: "CI/CD Workflows", value: "GitHub Actions" }
+            ]
+        },
+        "Cliniko: Hospital & Medical Practice Platform": {
+            problem: "Modern healthcare facilities struggle with siloed clinical records, scheduling friction, loose role permissions, and stringent medical auditing requirements. Cliniko was developed to unify patient management and audit compliance under an enterprise-grade architecture.",
+            role: "Lead Full-Stack Developer. Architected the system following Clean Architecture and Domain-Driven Design (DDD) principles. Implemented dual enterprise backend services with Spring Boot and .NET 8 / ASP.NET Core, configured multi-role JWT security, and designed HIPAA-compliant medical audit logs.",
+            architecture: "Next.js frontend communicating with Spring Boot (Spring Security) and .NET 8 micro-modules. Relational data modeling in PostgreSQL supported by Hibernate JPA and Entity Framework Core, ensuring strict domain isolation and query performance.",
+            metrics: [
+                { label: "Architecture Principles", value: "Clean Architecture & DDD" },
+                { label: "Dual Backend Stacks", value: "Spring Boot + .NET 8" },
+                { label: "Data Layer", value: "PostgreSQL / JPA / EF Core" }
+            ]
+        },
+        "Multi-Stage DevOps CI/CD & Observability Platform": {
+            problem: "Full-stack cloud applications require rigorous automated quality assurance, automated deployment mechanisms, and real-time observability to prevent regressions and maintain 99.9% uptime in production.",
+            role: "Full-Stack & DevOps Engineer. Implemented an 8-stage Jenkins CI/CD pipeline integrated with SonarQube quality gates, Docker containerization, Ansible provisioning, and real-time monitoring through Prometheus and Grafana.",
+            architecture: "Full-stack application stack (React, Node.js, Express, PostgreSQL) containerized with Docker Compose. Jenkins handles automated build, test, and container packaging stages; SonarQube enforces code quality standards; Ansible automates server deployment; Prometheus and Grafana track real-time container metrics.",
+            metrics: [
+                { label: "CI/CD Pipeline Stages", value: "8 Stages" },
+                { label: "Code Quality Analysis", value: "SonarQube Quality Gate" },
+                { label: "Telemetry & Alerts", value: "Prometheus + Grafana" }
+            ]
+        },
         "Cactus Leather London — E-Commerce Website": {
             problem: "Cactus Leather London — a Moroccan artisanal brand selling real leather bags, wallets, belts, jackets, rucksacks, and handcrafted accessories from London — had no digital storefront that matched the premium positioning of its products. The brand needed a high-end 'dark luxury' e-commerce experience that communicated Moroccan craftsmanship and London heritage, while being fully operational with payment, shipping, SEO, and domain configuration from day one.",
             role: "Sole Software Engineer & Full-Stack Developer responsible for the entire project lifecycle: UX design, visual identity, store architecture, SEO strategy, brand copywriting, and technical configuration. Delivered a signed Work Completion Certificate by client Ayoub Badda (Manager) on 06/06/2026.",
@@ -66,6 +106,46 @@ const CASE_STUDY_DATA = {
         }
     },
     ar: {
+        "AI Maestro: Deep Learning Neural Symphony Engine": {
+            problem: "يتطلب تأليف الموسيقى البوليفونية الخوارزمية نمذجة العلاقات الزمنية المعقدة بين الطبقات الصوتية والسرعات التعبيرية والتوقيت متعدد المسارات. تفتقر الأنظمة الحالية إلى العرض التفاعلي الفوري على المتصفح مع سرعة استجابة فائقة.",
+            role: "مهندس الذكاء الاصطناعي والمطور الشامل الرئيسي. قمت بتجهيز ومعالجة مجموعة بيانات MAESTRO وتدريب نموذج Transformer تسلسلي من البداية في PyTorch، وتطوير واجهة FastAPI غير متزامنة، وبناء عارض طيفي فوري بمعدل 60 إطاراً في الثانية بـ React 18 و WebAudio API و HTML5 Canvas.",
+            architecture: "نموذج Transformer مدرب على تسلسلات MIDI مرمزّة. توفر واجهة FastAPI استدلالاً سريعاً بأقل من 140 مللي ثانية، وتتولى واجهة React 18 تحويل الأحداث إلى نغمات WebAudio وعرض الأطياف الصوتية مباشرة على الكانفاس.",
+            metrics: [
+                { label: "معدل الإطارات للعارض الطيفي", value: "60 FPS" },
+                { label: "معمارية الذكاء الاصطناعي", value: "Transformer (PyTorch)" },
+                { label: "زمن استجابة الاستدلال", value: "< 140ms" }
+            ]
+        },
+        "SpotFinder: Microservices Parking SaaS": {
+            problem: "تواجه منصات مواقف السيارات الذكية اختناقات التزامن الحادة مثل حالات السباق (Race Conditions) أثناء الحجز المتزامن للأماكن ومشاكل التوقف عند ذروة الطلب.",
+            role: "مهندس المعماريات المصغرة والـ DevOps. قمت بتصميم بنية خدمات مصغرة مفصولة تجمع بين Node.js للقياس اللحظي و Spring Boot لمنطق العمل، مع تطبيق أقفال ذرية موزعة وأتمتة مسارات النشر عبر GitHub Actions.",
+            architecture: "معمارية خدمات مصغرة: بوابة Node.js وتطبيقات Spring Boot متصلة بقواعد بيانات PostgreSQL عبر Prisma ORM و Hibernate. تم الحزم بحاويات Docker Compose خلف خادم NGINX العكسي مع مسارات CI/CD مؤتمتة عبر GitHub Actions.",
+            metrics: [
+                { label: "حالات السباق أثناء الحجز", value: "0% (أقفال ذرية)" },
+                { label: "إدارة الحاويات", value: "Docker Compose" },
+                { label: "أتمتة CI/CD", value: "GitHub Actions" }
+            ]
+        },
+        "Cliniko: Hospital & Medical Practice Platform": {
+            problem: "تعاني المستشفيات والعيادات من تشتت السجلات الطبية وصعوبة إدارة المواعيد وصلاحيات المستخدمين وتحديات الامتثال لمعايير التدقيق الصحي. تم تطوير Cliniko كمنصة مؤسسية موحدة وعالية الأمان.",
+            role: "مطور Full-Stack الرائد. قمت بتصميم البنية الخلفية المزدوجة باستخدام Spring Boot و .NET 8 مع تطبيق مبادئ Clean Architecture و Domain-Driven Design (DDD) ومصادقة JWT متعددة الأدوار وتدقيق السجلات الطبية المتوافق مع HIPAA.",
+            architecture: "واجهة Next.js تتصل بخدمات Spring Boot (Spring Security) و .NET 8. تدعم قواعد بيانات PostgreSQL عبر Hibernate JPA و Entity Framework Core لعزل نطاقات العمل وتحقيق أقصى درجات سلامة البيانات.",
+            metrics: [
+                { label: "مبادئ المعمارية", value: "Clean Architecture & DDD" },
+                { label: "البنية الخلفية المزدوجة", value: "Spring Boot + .NET 8" },
+                { label: "طبقة البيانات", value: "PostgreSQL / JPA / EF Core" }
+            ]
+        },
+        "Multi-Stage DevOps CI/CD & Observability Platform": {
+            problem: "تتطلب التطبيقات السحابية الحديثة اختبارات جودة مؤتمتة، بوابات فحص صارمة لمنع الأخطاء الأمنية، ومراقبة فورية لضمان عمل النظام بنسبة 99.9% دون أي تعطل.",
+            role: "مهندس Full-Stack و DevOps. قمت بإعداد خط أنابيب CI/CD مكون من 8 مراحل في Jenkins مدمج مع SonarQube Quality Gate، وحاويات Docker، وأتمتة النشر بـ Ansible، والمراقبة الفورية عبر Prometheus و Grafana.",
+            architecture: "تطبيق كامل (React، Node.js، PostgreSQL) مجمّع عبر Docker Compose. يتولى Jenkins بناء واختبار الحاويات، ويفحص SonarQube جودة وأمان الأكواد، ويؤتمت Ansible النشر، بينما يراقب Prometheus و Grafana صحة النظام ومقاييسه في الوقت الفعلي.",
+            metrics: [
+                { label: "مراحل خط أنابيب CI/CD", value: "8 مراحل كاملة" },
+                { label: "فحص الجودة البرمجية", value: "SonarQube (0 أخطاء حرجة)" },
+                { label: "المراقبة والمقاييس", value: "Prometheus + Grafana" }
+            ]
+        },
         "Cactus Leather London — E-Commerce Website": {
             problem: "كانت علامة Cactus Leather London التجارية — وهي علامة مغربية حرفية تبيع حقائب وأحذية وأحزمة وسترات وحقائب ظهر وإكسسوارات جلدية يدوية من لندن — تفتقر إلى متجر رقمي يعكس مكانتها الفاخرة. احتاجت العلامة إلى تجربة تسوق إلكترونية راقية بأسلوب 'dark luxury' تُبرز الحرافة المغربية والإرث اللندني، مع تهيئة كاملة للدفع والشحن والسيو ونطاق الموقع من اليوم الأول.",
             role: "مهندس البرمجيات الوحيد والمطور الشامل المسؤول عن كامل دورة حياة المشروع: تصميم تجربة المستخدم، الهوية البصرية، هندسة المتجر، استراتيجية السيو، كتابة محتوى العلامة التجارية، والتهيئة التقنية الكاملة. تم التوقيع على شهادة إتمام العمل من قِبل العميل أيوب بدة (المدير) بتاريخ 06/06/2026.",
@@ -118,6 +198,46 @@ const CASE_STUDY_DATA = {
         }
     },
     fr: {
+        "AI Maestro: Deep Learning Neural Symphony Engine": {
+            problem: "La synthèse musicale polyphonique algorithmique nécessite de capturer des dépendances temporelles complexes entre hauteur des notes, vélocité et synchronisation multipiste. Les modèles génératifs standards manquent souvent de réactivité et d'un visualiseur en temps réel directement sur le navigateur.",
+            role: "Lead Ingénieur Machine Learning & Full-Stack. Prétraitement du dataset MAESTRO, entraînement from scratch d'une architecture Transformer sequence-to-sequence en PyTorch, développement d'un backend asynchrone FastAPI et conception d'un visualiseur spectral temps réel à 60 FPS avec React 18, WebAudio API et HTML5 Canvas.",
+            architecture: "Modèle Transformer PyTorch entraîné sur des arrangements MIDI tokenisés. Une passerelle d'inférence FastAPI asynchrone délivre un flux MIDI sous 140ms à l'interface React 18, qui synthétise les harmoniques via WebAudio et anime le spectre audio sur HTML5 Canvas.",
+            metrics: [
+                { label: "Fréquence du visualiseur", value: "60 FPS" },
+                { label: "Architecture Neuronale", value: "Seq-to-Seq PyTorch" },
+                { label: "Latence d'inférence", value: "< 140ms" }
+            ]
+        },
+        "SpotFinder: Microservices Parking SaaS": {
+            problem: "Les plateformes urbaines de stationnement intelligent subissent de sévères goulots d'étranglement de concurrence : conditions de concurrence (race conditions) sur la réservation simultanée d'emplacements et indisponibilités lors des pics de trafic.",
+            role: "Architecte Microservices & DevOps. Conception d'une plateforme microservices découplée associant Node.js pour la télémétrie temps réel et Spring Boot pour le domaine métier de réservation. Implémentation de verrous atomiques distribués et automatisation du cycle de livraison via GitHub Actions.",
+            architecture: "Architecture microservices : passerelle télémétrique Node.js et services métier Spring Boot interfacés avec PostgreSQL via Prisma ORM et Hibernate. Déploiement multi-conteneurs Docker Compose derrière un reverse proxy NGINX avec CI/CD automatisé via GitHub Actions.",
+            metrics: [
+                { label: "Conditions de concurrence", value: "0% (Verrous Atomiques)" },
+                { label: "Conteneurisation", value: "Docker Compose" },
+                { label: "Pipelines CI/CD", value: "GitHub Actions" }
+            ]
+        },
+        "Cliniko: Hospital & Medical Practice Platform": {
+            problem: "Les structures hospitalières sont confrontées au cloisonnement des dossiers patients, à des plannings rigides et à des obligations strictes d'audit médical. Cliniko a été conçu pour unifier la gestion clinique dans un environnement sécurisé et conforme.",
+            role: "Lead Développeur Full-Stack. Conception du double backend d'entreprise en Spring Boot et .NET 8 / ASP.NET Core, application des principes Clean Architecture et Domain-Driven Design (DDD), sécurité JWT multi-rôles et traçabilité médicale conforme HIPAA.",
+            architecture: "Frontend Next.js connecté aux services Spring Boot (Spring Security) et .NET 8. Persistance relationnelle sous PostgreSQL via Hibernate JPA et Entity Framework Core, garantissant l'isolation stricte des domaines métier.",
+            metrics: [
+                { label: "Principes d'architecture", value: "Clean Architecture & DDD" },
+                { label: "Double Stack Backend", value: "Spring Boot + .NET 8" },
+                { label: "Couche de données", value: "PostgreSQL / JPA / EF Core" }
+            ]
+        },
+        "Multi-Stage DevOps CI/CD & Observability Platform": {
+            problem: "Les applications cloud modernes exigent une validation automatisée de la qualité du code, des procédures de déploiement sécurisées et une observabilité en temps réel afin de maintenir 99,9% de disponibilité en production.",
+            role: "Ingénieur Full-Stack & DevOps. Conception d'un pipeline CI/CD en 8 étapes dans Jenkins intégrant la porte de qualité SonarQube, la conteneurisation Docker, l'automatisation Ansible et la surveillance temps réel avec Prometheus et Grafana.",
+            architecture: "Stack applicative complète (React, Node.js, Express, PostgreSQL) conteneurisée avec Docker Compose. Jenkins orchestre la compilation, les tests et le packaging des images ; SonarQube valide la conformité du code ; Ansible automatise le déploiement ; Prometheus et Grafana suivent les métriques runtime en continu.",
+            metrics: [
+                { label: "Étapes du pipeline CI/CD", value: "8 étapes automatisées" },
+                { label: "Contrôle qualité SonarQube", value: "Validé (0 défaut critique)" },
+                { label: "Télémétrie & Alertes", value: "Prometheus + Grafana" }
+            ]
+        },
         "Cactus Leather London — E-Commerce Website": {
             problem: "Cactus Leather London — une marque marocaine artisanale vendant des sacs, portefeuilles, ceintures, vestes, sacs à dos et accessoires en cuir véritable depuis Londres — ne disposait d'aucun espace de vente numérique à la hauteur de son positionnement haut de gamme. La marque avait besoin d'une expérience e-commerce 'dark luxury' reflétant l'artisanat marocain et l'héritage londonien, avec une configuration complète dès le premier jour : paiement, livraison, SEO et domaine.",
             role: "Unique ingénieur logiciel et développeur full-stack, responsable de l'intégralité du cycle de vie du projet : UX design, identité visuelle, architecture de la boutique, stratégie SEO, rédaction du contenu de marque et configuration technique. Le certificat de complétion a été signé par le client Ayoub Badda (Directeur) le 06/06/2026.",
@@ -501,7 +621,7 @@ export default function ProjectCaseStudy({ isOpen, onClose, project }) {
                             </motion.a>
                         )}
                         <motion.a
-                            href={project.githubUrl || 'https://github.com/yahyaegz'}
+                            href={project.githubUrl || 'https://github.com/Savagey7ya'}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="flex-1 min-w-[140px] text-center inline-flex items-center justify-center gap-2 rounded-full border-2 border-accent/40 text-accent font-semibold py-3 hover:bg-accent/10 transition duration-300"

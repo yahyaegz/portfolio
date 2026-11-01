@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { experience, education, skills, contactInfo } from '../data';
+import { profile, experience, education, skills } from '../data';
 import { useLanguage } from '../context/LanguageContext';
 import SplitTextReveal from './SplitTextReveal';
 import SectionBackground from './SectionBackground';
@@ -332,9 +332,9 @@ export default function InteractiveCV() {
                                     
                                     {/* Resume Header */}
                                     <div className="text-center space-y-1.5 border-b pb-5" style={{ borderColor: 'var(--border-color)' }}>
-                                        <h3 className="text-xl md:text-2xl font-black tracking-wide text-primary">YAHYA EL GZOULI</h3>
-                                        <p className="text-accent font-bold tracking-wider text-xs md:text-sm uppercase">Full-Stack Developer | Computer Engineering Student | DevOps Learner</p>
-                                        <p className="text-secondary text-xs">Oujda, Morocco | {contactInfo.email} | +212 654495827</p>
+                                        <h3 className="text-xl md:text-2xl font-black tracking-wide text-primary">{profile.name.toUpperCase()}</h3>
+                                        <p className="text-accent font-bold tracking-wider text-xs md:text-sm uppercase">{profile.title}</p>
+                                        <p className="text-secondary text-xs">{profile.subtitle}</p>
                                     </div>
 
                                     {/* Career Summary */}
@@ -344,7 +344,7 @@ export default function InteractiveCV() {
                                             Professional Summary
                                         </h4>
                                         <p className="text-secondary text-xs md:text-sm leading-relaxed font-medium">
-                                            Full-Stack Developer and Computer Engineering student focused on building modern web applications and learning real-world DevOps workflows, including CI/CD automation, containerized deployment, code quality analysis, and monitoring.
+                                            {profile.summary}
                                         </p>
                                     </div>
 
