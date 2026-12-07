@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -343,13 +344,13 @@ export default function ProjectCaseStudy({ isOpen, onClose, project }) {
 
     const isRtl = language === 'ar';
 
-    return (
+    return createPortal(
         <AnimatePresence>
             <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="fixed inset-0 z-[100] flex justify-end"
+                className="fixed inset-0 z-[200] flex justify-end"
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="case-study-title"
@@ -621,7 +622,7 @@ export default function ProjectCaseStudy({ isOpen, onClose, project }) {
                             </motion.a>
                         )}
                         <motion.a
-                            href={project.githubUrl || 'https://github.com/Savagey7ya'}
+                            href={project.githubUrl || 'https://github.com/yahyaegz'}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="flex-1 min-w-[140px] text-center inline-flex items-center justify-center gap-2 rounded-full border-2 border-accent/40 text-accent font-semibold py-3 hover:bg-accent/10 transition duration-300"
@@ -634,6 +635,7 @@ export default function ProjectCaseStudy({ isOpen, onClose, project }) {
                     </div>
                 </motion.div>
             </motion.div>
-        </AnimatePresence>
+        </AnimatePresence>,
+        document.body
     );
 }

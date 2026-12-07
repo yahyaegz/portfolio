@@ -7,7 +7,7 @@ export const profile = {
     avatar: heroImg,
     social: {
         linkedin: 'https://www.linkedin.com/in/yahya-el-gzouli-99536b331',
-        github: 'https://github.com/Savagey7ya',
+        github: 'https://github.com/yahyaegz',
         twitter: 'https://x.com/YahyaEgz?t=1w_Suv18laykjv_2GtumTQ&s=09',
         instagram: 'https://www.instagram.com/shadowy7ya',
     },
@@ -472,7 +472,8 @@ export const projects = [
         title: 'AI Maestro: Deep Learning Neural Symphony Engine',
         description: 'Trained a sequence-to-sequence Transformer model from scratch in PyTorch on the MAESTRO dataset to synthesize polyphonic MIDI arrangements. Built an asynchronous FastAPI backend coupled with a real-time 60 FPS spectral visualizer using React 18, WebAudio API, and HTML5 Canvas.',
         tech: ['Python', 'PyTorch', 'FastAPI', 'React 18', 'WebAudio', 'HTML5 Canvas', 'Transformers'],
-        link: '#',
+        link: 'https://vercel-maestro.vercel.app',
+        githubUrl: 'https://github.com/yahyaegz/AI-Maestro-advanced',
         icon: 'music',
         type: 'project',
         keyFeatures: [
@@ -555,7 +556,7 @@ export const projects = [
         description: 'Modern single-page portfolio website built with React and Tailwind CSS showcasing projects, skills, and professional experience.',
         tech: ['React', 'Vite', 'Tailwind CSS', 'Framer Motion'],
         link: 'https://yahyaelgzouli.engineer',
-        githubUrl: 'https://github.com/Savagey7ya',
+        githubUrl: 'https://github.com/yahyaegz/portfolio',
         icon: 'briefcase',
         type: 'project',
     },

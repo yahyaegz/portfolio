@@ -1,237 +1,127 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { AdditiveBlending, Color, MathUtils } from 'three';
+import React, { useEffect, useRef } from 'react';
 
 function seededRandom(seed) {
-    let value = seed;
-    return () => {
-        value = (value * 16807) % 2147483647;
-        return (value - 1) / 2147483646;
-    };
+  let value = seed;
+  return () => {
+    value = (value * 16807) % 2147483647;
+    return (value - 1) / 2147483646;
+  };
 }
 
-function useReducedMotion() {
-    const [reduced, setReduced] = useState(false);
-
-    useEffect(() => {
-        const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-        const update = () => setReduced(media.matches);
-
-        update();
-        media.addEventListener?.('change', update);
-
-        return () => media.removeEventListener?.('change', update);
-    }, []);
-
-    return reduced;
-}
-
-function DepthParticles({ animated, count, radius, speed, size, opacity, colors, motionScale }) {
-    const ref = useRef(null);
-
-    const { positions, basePositions, colorValues, phaseValues } = useMemo(() => {
-        const rand = seededRandom(count + Math.floor(radius * 100));
-        const base = new Float32Array(count * 3);
-        const pos = new Float32Array(count * 3);
-        const cols = new Float32Array(count * 3);
-        const phases = new Float32Array(count);
-        const colorA = new Color(colors[0]);
-        const colorB = new Color(colors[1]);
-
-        for (let i = 0; i < count; i++) {
-            const i3 = i * 3;
-            const angle = rand() * Math.PI * 2;
-            const z = (rand() - 0.5) * radius * 2;
-            const distance = radius * Math.sqrt(rand());
-            const yBias = (rand() - 0.5) * 1.5;
-            const color = colorA.clone().lerp(colorB, rand());
-
-            base[i3] = Math.cos(angle) * distance;
-            base[i3 + 1] = Math.sin(angle) * distance * 0.45 + yBias;
-            base[i3 + 2] = z;
-
-            pos[i3] = base[i3];
-            pos[i3 + 1] = base[i3 + 1];
-            pos[i3 + 2] = base[i3 + 2];
-
-            cols[i3] = color.r;
-            cols[i3 + 1] = color.g;
-            cols[i3 + 2] = color.b;
-
-            phases[i] = rand() * Math.PI * 2;
-        }
-
-        return { positions: pos, basePositions: base, colorValues: cols, phaseValues: phases };
-    }, [colors, count, radius]);
-
-    useFrame((state) => {
-        if (!animated || !ref.current) return;
-
-        const t = state.clock.elapsedTime;
-        const position = ref.current.geometry.attributes.position;
-        const values = position.array;
-        const drift = radius * 0.018 * motionScale;
-        const waveSpeed = 0.5 + Math.abs(speed) * 8;
-
-        for (let i = 0; i < count; i++) {
-            const i3 = i * 3;
-            const phase = phaseValues[i];
-
-            values[i3] = basePositions[i3] + Math.sin(t * waveSpeed + phase) * drift;
-            values[i3 + 1] = basePositions[i3 + 1] + Math.cos(t * (waveSpeed * 0.78) + phase) * drift * 0.7;
-            values[i3 + 2] = basePositions[i3 + 2] + Math.sin(t * (waveSpeed * 0.58) + phase * 0.7) * drift * 1.6;
-        }
-
-        position.needsUpdate = true;
-        ref.current.rotation.y = t * speed * motionScale + state.pointer.x * 0.08 * motionScale;
-        ref.current.rotation.x = Math.sin(t * 0.22) * 0.08 * motionScale + state.pointer.y * 0.05 * motionScale;
-        ref.current.material.opacity = opacity * (0.82 + Math.sin(t * 0.9) * 0.18);
-    });
-
-    return (
-        <points ref={ref} frustumCulled={false}>
-            <bufferGeometry>
-                <bufferAttribute attach="attributes-position" args={[positions, 3]} />
-                <bufferAttribute attach="attributes-color" args={[colorValues, 3]} />
-            </bufferGeometry>
-            <pointsMaterial
-                transparent
-                vertexColors
-                size={size}
-                sizeAttenuation
-                depthWrite={false}
-                blending={AdditiveBlending}
-                opacity={opacity}
-            />
-        </points>
-    );
-}
-
-function SignalGrid({ animated, compact, motionScale }) {
-    const ref = useRef(null);
-    const laneCount = compact ? 11 : 17;
-
-    const lanes = useMemo(() => {
-        const rows = [];
-        const width = compact ? 9 : 13;
-        const depth = compact ? 7 : 10;
-
-        for (let i = 0; i < laneCount; i++) {
-            const y = MathUtils.mapLinear(i, 0, laneCount - 1, -2.3, 2.3);
-            rows.push(new Float32Array([
-                -width, y, -depth,
-                width, y + Math.sin(i * 0.7) * 0.5, depth,
-            ]));
-        }
-
-        return rows;
-    }, [compact, laneCount]);
-
-    useFrame((state) => {
-        if (!animated || !ref.current) return;
-
-        const t = state.clock.elapsedTime;
-        ref.current.position.z = Math.sin(t * 0.28) * 0.95 * motionScale;
-        ref.current.rotation.z = Math.sin(t * 0.18) * 0.055 * motionScale;
-        ref.current.rotation.y = state.pointer.x * 0.04 * motionScale;
-
-        ref.current.children.forEach((line, index) => {
-            line.position.x = Math.sin(t * 0.55 + index * 0.7) * 0.18 * motionScale;
-            line.material.opacity = (compact ? 0.07 : 0.1) + Math.sin(t * 1.4 + index) * 0.025 * motionScale;
-        });
-    });
-
-    return (
-        <group ref={ref} rotation={[0.12, -0.35, -0.2]} position={[0, 0, -4]}>
-            {lanes.map((positions, index) => (
-                <line key={index}>
-                    <bufferGeometry>
-                        <bufferAttribute attach="attributes-position" args={[positions, 3]} />
-                    </bufferGeometry>
-                    <lineBasicMaterial
-                        transparent
-                        color={index % 2 ? '#06b6d4' : '#10b981'}
-                        opacity={compact ? 0.08 : 0.11}
-                        blending={AdditiveBlending}
-                        depthWrite={false}
-                    />
-                </line>
-            ))}
-        </group>
-    );
-}
-
-function FieldRig({ animated, compact, motionScale }) {
-    const ref = useRef(null);
-
-    useFrame((state) => {
-        if (!animated || !ref.current) return;
-
-        const t = state.clock.elapsedTime;
-        ref.current.rotation.x = MathUtils.lerp(
-            ref.current.rotation.x,
-            (Math.sin(t * 0.18) * 0.035 + state.pointer.y * 0.08) * motionScale,
-            0.04,
-        );
-        ref.current.rotation.y = MathUtils.lerp(
-            ref.current.rotation.y,
-            (Math.cos(t * 0.14) * 0.045 + state.pointer.x * 0.1) * motionScale,
-            0.04,
-        );
-    });
-
-    return (
-        <group ref={ref}>
-            <DepthParticles
-                animated={animated}
-                count={compact ? 260 : 620}
-                radius={compact ? 6 : 8}
-                speed={0.085}
-                size={compact ? 0.035 : 0.028}
-                opacity={0.7}
-                colors={['#10b981', '#67e8f9']}
-                motionScale={motionScale}
-            />
-            <DepthParticles
-                animated={animated}
-                count={compact ? 120 : 260}
-                radius={compact ? 8 : 11}
-                speed={-0.052}
-                size={compact ? 0.02 : 0.018}
-                opacity={0.45}
-                colors={['#e0f2fe', '#22c55e']}
-                motionScale={motionScale}
-            />
-            <SignalGrid animated={animated} compact={compact} motionScale={motionScale} />
-        </group>
-    );
-}
-
+/**
+ * Lightweight Canvas2D replacement for the Three.js ParticleField.
+ * Preserves the exact emerald/cyan depth-particle & signal-grid look with zero WebGL overhead.
+ */
 export default function ParticleField() {
-    const reducedMotion = useReducedMotion();
-    const [compact, setCompact] = useState(false);
-    const motionScale = reducedMotion ? 0.28 : 1;
+  const canvasRef = useRef(null);
 
-    useEffect(() => {
-        const update = () => setCompact(window.innerWidth < 768);
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
 
-        update();
-        window.addEventListener('resize', update);
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    let compact = width < 768;
+    let pointerX = 0;
+    let pointerY = 0;
+    let rafId = 0;
+    let paused = document.hidden;
 
-        return () => window.removeEventListener('resize', update);
-    }, []);
+    const resize = () => {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      compact = width < 768;
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
 
-    return (
-        <div className="fixed inset-0 z-0 pointer-events-none opacity-70" aria-hidden="true">
-            <Canvas
-                frameloop="always"
-                camera={{ position: [0, 0, compact ? 8 : 7], fov: compact ? 58 : 52 }}
-                dpr={compact ? [1, 1.2] : [1, 1.6]}
-                gl={{ alpha: true, antialias: true, powerPreference: 'high-performance' }}
-                style={{ background: 'transparent' }}
-            >
-                <FieldRig animated compact={compact} motionScale={motionScale} />
-            </Canvas>
-        </div>
-    );
+    const rand = seededRandom(773);
+    const count = compact ? 55 : 115;
+    const particles = Array.from({ length: count }, () => ({
+      x: rand() * width,
+      y: rand() * height,
+      z: 0.35 + rand() * 0.85,
+      r: 0.9 + rand() * 1.9,
+      phase: rand() * Math.PI * 2,
+      speed: 0.15 + rand() * 0.35,
+      color: rand() > 0.45 ? '16, 185, 129' : '6, 182, 212',
+    }));
+
+    const onPointerMove = (e) => {
+      pointerX = (e.clientX / Math.max(1, width) - 0.5) * 2;
+      pointerY = (e.clientY / Math.max(1, height) - 0.5) * 2;
+    };
+    const onVisibility = () => {
+      paused = document.hidden;
+    };
+
+    window.addEventListener('resize', resize, { passive: true });
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    document.addEventListener('visibilitychange', onVisibility);
+
+    let t = 0;
+    let last = performance.now();
+
+    const render = (now) => {
+      rafId = window.requestAnimationFrame(render);
+      if (paused) {
+        last = now;
+        return;
+      }
+
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      t += dt * (reducedMotion ? 0.25 : 1);
+
+      ctx.clearRect(0, 0, width, height);
+
+      // Subtle diagonal emerald/cyan signal lines
+      const laneCount = compact ? 6 : 10;
+      ctx.lineWidth = 1;
+      for (let i = 0; i < laneCount; i++) {
+        const y = ((i + 0.5) / laneCount) * height + Math.sin(t * 0.5 + i) * 14;
+        const alpha = 0.045 + Math.sin(t * 1.1 + i) * 0.015;
+        ctx.strokeStyle = i % 2 === 0 ? `rgba(16, 185, 129, ${alpha})` : `rgba(6, 182, 212, ${alpha})`;
+        ctx.beginPath();
+        ctx.moveTo(-40, y - 35 + pointerY * 14);
+        ctx.lineTo(width + 40, y + 35 - pointerY * 14);
+        ctx.stroke();
+      }
+
+      // Floating depth particles
+      for (const p of particles) {
+        const px = ((p.x + Math.sin(t * p.speed + p.phase) * 24 + pointerX * 22 * p.z) % width + width) % width;
+        const py = ((p.y + Math.cos(t * p.speed * 0.8 + p.phase) * 18 + pointerY * 16 * p.z) % height + height) % height;
+        const alpha = (0.28 + 0.34 * p.z) * (0.8 + Math.sin(t * 1.4 + p.phase) * 0.2);
+
+        ctx.fillStyle = `rgba(${p.color}, ${alpha.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(px, py, p.r * p.z, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    };
+
+    rafId = window.requestAnimationFrame(render);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', resize);
+      window.removeEventListener('pointermove', onPointerMove);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, []);
+
+  return (
+    <div className="fixed inset-0 z-0 pointer-events-none opacity-70" aria-hidden="true">
+      <canvas ref={canvasRef} className="w-full h-full block" />
+    </div>
+  );
 }

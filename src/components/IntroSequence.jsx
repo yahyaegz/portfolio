@@ -44,7 +44,13 @@ export default function IntroSequence({ onComplete }) {
         if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
         return true;
     });
-    const name = useTextScramble('Yahya El Gzouli', show, 1200);
+    const name = useTextScramble('Yahya El Gzouli', show, 550);
+
+    const dismiss = () => {
+        setShow(false);
+        sessionStorage.setItem('intro-played', '1');
+        onComplete?.();
+    };
 
     useEffect(() => {
         if (!show) {
@@ -52,15 +58,27 @@ export default function IntroSequence({ onComplete }) {
             return;
         }
 
-        const t1 = setTimeout(() => setPhase(1), 1400);
-        const t2 = setTimeout(() => setPhase(2), 2600);
-        const t3 = setTimeout(() => {
+        const t1 = setTimeout(() => setPhase(1), 450);
+        const t2 = setTimeout(() => {
             setShow(false);
             sessionStorage.setItem('intro-played', '1');
             onComplete?.();
-        }, 3200);
+        }, 1150);
 
-        return () => { clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); };
+        const onKey = (e) => {
+            if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
+                setShow(false);
+                sessionStorage.setItem('intro-played', '1');
+                onComplete?.();
+            }
+        };
+        window.addEventListener('keydown', onKey);
+
+        return () => {
+            clearTimeout(t1);
+            clearTimeout(t2);
+            window.removeEventListener('keydown', onKey);
+        };
     }, [show, onComplete]);
 
     if (!show && phase === 0) return null;
@@ -69,11 +87,12 @@ export default function IntroSequence({ onComplete }) {
         <AnimatePresence>
             {show && (
                 <motion.div
-                    className="fixed inset-0 z-[200] flex flex-col items-center justify-center"
+                    onClick={dismiss}
+                    className="fixed inset-0 z-[200] flex flex-col items-center justify-center cursor-pointer"
                     style={{ backgroundColor: '#060b18' }}
                     exit={{
                         clipPath: 'circle(0% at 50% 50%)',
-                        transition: { duration: 0.6, ease: [0.76, 0, 0.24, 1] },
+                        transition: { duration: 0.45, ease: [0.76, 0, 0.24, 1] },
                     }}
                     initial={{ clipPath: 'circle(150% at 50% 50%)' }}
                     animate={{ clipPath: 'circle(150% at 50% 50%)' }}
@@ -86,7 +105,7 @@ export default function IntroSequence({ onComplete }) {
                         className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold text-white relative z-10 tracking-tight"
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1, letterSpacing: phase >= 1 ? '0.05em' : '0em' }}
-                        transition={{ duration: 0.3 }}
+                        transition={{ duration: 0.25 }}
                     >
                         <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-cyan-400 to-emerald-400 font-mono">
                             {name}
@@ -96,12 +115,12 @@ export default function IntroSequence({ onComplete }) {
                     <AnimatePresence>
                         {phase >= 1 && (
                             <motion.p
-                                className="text-lg sm:text-xl md:text-2xl text-slate-400 mt-4 tracking-widest uppercase font-light relative z-10"
-                                initial={{ opacity: 0, y: 15, filter: 'blur(8px)' }}
-                                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                                transition={{ duration: 0.5 }}
+                                className="text-base sm:text-lg md:text-xl text-slate-400 mt-4 tracking-widest uppercase font-light relative z-10 text-center px-4"
+                                initial={{ opacity: 0, y: 12 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.3 }}
                             >
-                                Full-Stack Developer / DevOps Learner
+                                AI (ML / DL / NLP) · Full-Stack &amp; DevOps Engineer
                             </motion.p>
                         )}
                     </AnimatePresence>

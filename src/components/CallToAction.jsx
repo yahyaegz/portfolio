@@ -50,7 +50,7 @@ export default function CallToAction() {
                             <i className="fa fa-arrow-right" />
                         </motion.a>
                         <motion.a
-                            href="https://github.com/Savagey7ya"
+                            href="https://github.com/yahyaegz"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-2 rounded-full border-2 border-accent/50 px-8 py-3 font-semibold text-accent hover:border-accent hover:bg-accent/10 transition"
@@ -73,7 +73,7 @@ export default function CallToAction() {
                     transition={{ delay: 0.3 }}
                 >
                     <div className="text-center">
-                        <p className="text-3xl font-bold text-accent"><AnimatedCounter value={3} suffix="+" /></p>
+                        <p className="text-3xl font-bold text-accent"><AnimatedCounter value={8} suffix="+" /></p>
                         <p className="text-muted text-sm">{t('cta.projectsDelivered')}</p>
                     </div>
                     <div className="text-center">
