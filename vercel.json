@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/underwater", "destination": "/underwater/index.html" },
+    { "source": "/underwater/", "destination": "/underwater/index.html" }
+  ]
+}
