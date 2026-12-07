@@ -232,7 +232,6 @@ textarea {
 
 .water-canvas--webgl {
   z-index: 4;
-  mix-blend-mode: screen;
 }
 
 .water-canvas--front {
@@ -247,6 +246,7 @@ textarea {
   top: 0;
   left: 0;
   will-change: transform;
+  contain: layout style;
   pointer-events: auto;
   cursor: grab;
   touch-action: none;
@@ -258,21 +258,19 @@ textarea {
   z-index: 25;
 }
 
-/* --- Project Cards (Restrained, Crisp Frosted Glass) --- */
+/* --- Project Cards (Fast GPU-Friendly Translucent Glass — zero per-frame backdrop-filter readback) --- */
 .phys-project-card {
   border-radius: 14px;
-  background: rgba(12, 23, 38, 0.72);
-  border: 1px solid rgba(204, 226, 244, 0.22);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: linear-gradient(155deg, rgba(16, 30, 48, 0.86) 0%, rgba(10, 20, 34, 0.92) 100%);
+  border: 1px solid rgba(204, 226, 244, 0.24);
   box-shadow:
-    0 14px 32px rgba(2, 8, 18, 0.44),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    0 12px 26px rgba(2, 8, 18, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
   display: flex;
   flex-direction: column;
   padding: 9px;
   overflow: hidden;
-  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  transition: border-color 0.18s ease;
 }
 
 .phys-project-card:hover,
@@ -629,12 +627,10 @@ textarea {
 }
 
 .phys-skill-pill.is-buoyant {
-  background: rgba(14, 28, 46, 0.66);
-  border: 1px solid rgba(196, 222, 242, 0.24);
-  color: rgba(236, 244, 250, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 8px 20px rgba(2, 10, 22, 0.32);
+  background: rgba(14, 28, 46, 0.86);
+  border: 1px solid rgba(196, 222, 242, 0.26);
+  color: rgba(236, 244, 250, 0.94);
+  box-shadow: 0 6px 16px rgba(2, 10, 22, 0.32);
 }
 
 .phys-skill-pill.is-buoyant .pill-dot {

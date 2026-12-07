@@ -48,11 +48,11 @@ interface SpringColumn {
   vy: number;
 }
 
-const COLUMN_COUNT = 156;
-const SPRING_TENSION = 0.024;
-const SPRING_DAMPING = 0.025;
+const COLUMN_COUNT = 96;
+const SPRING_TENSION = 0.025;
+const SPRING_DAMPING = 0.026;
 const WAVE_SPREAD = 0.24;
-const PROPAGATION_PASSES = 6;
+const PROPAGATION_PASSES = 4;
 
 export class WaterSimulation {
   public width: number;
@@ -74,6 +74,10 @@ export class WaterSimulation {
   private waveDirectionToggle: 1 | -1 = 1;
   private ambientBubbleTimer = 0;
   private onBubblePop?: () => void;
+  private cachedGradWaterY = -1;
+  private cachedGradHeight = -1;
+  private cachedRearGrad: CanvasGradient | null = null;
+  private cachedFrontGrad: CanvasGradient | null = null;
 
   constructor(options: WaterSimulationOptions) {
     this.width = Math.max(1, options.width);
@@ -199,9 +203,9 @@ export class WaterSimulation {
         });
       }
 
-      // Cap total droplets for consistent 60fps
-      if (this.droplets.length > 260) {
-        this.droplets.splice(0, this.droplets.length - 260);
+    // Cap total droplets for consistent 60fps
+      if (this.droplets.length > 140) {
+        this.droplets.splice(0, this.droplets.length - 140);
       }
     }
   }
@@ -230,8 +234,8 @@ export class WaterSimulation {
       });
     }
 
-    if (this.bubbles.length > 150) {
-      this.bubbles.splice(0, this.bubbles.length - 150);
+    if (this.bubbles.length > 90) {
+      this.bubbles.splice(0, this.bubbles.length - 90);
     }
   }
 
@@ -424,7 +428,7 @@ export class WaterSimulation {
     if (this.bubblesEnabled) {
       this.ambientBubbleTimer += dt;
       const waterDepth = this.height - this.getBaseWaterY();
-      if (this.ambientBubbleTimer > 0.16 && this.bubbles.length < 75 && waterDepth > 50) {
+      if (this.ambientBubbleTimer > 0.22 && this.bubbles.length < 48 && waterDepth > 50) {
         this.ambientBubbleTimer = 0;
         const radius = 1.6 + Math.random() * 5.4;
         this.bubbles.push({
@@ -540,34 +544,45 @@ export class WaterSimulation {
     ctx.lineTo(0, this.height);
     ctx.closePath();
 
-    const rearGrad = ctx.createLinearGradient(0, baseWaterY - 24, 0, this.height);
-    rearGrad.addColorStop(0, 'rgba(34, 211, 238, 0.24)');
-    rearGrad.addColorStop(0.28, 'rgba(14, 116, 144, 0.42)');
-    rearGrad.addColorStop(0.72, 'rgba(8, 47, 73, 0.68)');
-    rearGrad.addColorStop(1, 'rgba(3, 15, 32, 0.88)');
-    ctx.fillStyle = rearGrad;
+    if (
+      !this.cachedRearGrad ||
+      Math.abs(baseWaterY - this.cachedGradWaterY) > 2 ||
+      this.height !== this.cachedGradHeight
+    ) {
+      this.cachedGradWaterY = baseWaterY;
+      this.cachedGradHeight = this.height;
+
+      const rearGrad = ctx.createLinearGradient(0, baseWaterY - 24, 0, this.height);
+      rearGrad.addColorStop(0, 'rgba(34, 211, 238, 0.24)');
+      rearGrad.addColorStop(0.28, 'rgba(14, 116, 144, 0.42)');
+      rearGrad.addColorStop(0.72, 'rgba(8, 47, 73, 0.68)');
+      rearGrad.addColorStop(1, 'rgba(3, 15, 32, 0.88)');
+      this.cachedRearGrad = rearGrad;
+
+      const frontGrad = ctx.createLinearGradient(0, baseWaterY - 20, 0, this.height);
+      frontGrad.addColorStop(0, 'rgba(34, 211, 238, 0.22)');
+      frontGrad.addColorStop(0.14, 'rgba(14, 165, 233, 0.26)');
+      frontGrad.addColorStop(0.55, 'rgba(3, 105, 161, 0.36)');
+      frontGrad.addColorStop(1, 'rgba(4, 22, 48, 0.54)');
+      this.cachedFrontGrad = frontGrad;
+    }
+
+    ctx.fillStyle = this.cachedRearGrad;
     ctx.fill();
 
     // Clip underwater volumetric god-rays inside rear wave silhouette
     ctx.clip();
 
-    // 2. Volumetric sunlit underwater light rays (god rays) dancing with surface waves
-    ctx.globalCompositeOperation = 'screen';
-    const rayCount = 8;
+    // 2. Volumetric sunlit underwater light rays (god rays) — lightweight flat fill
+    const rayCount = 5;
     for (let i = 0; i < rayCount; i++) {
       const ratio = (i + 0.5) / rayCount;
       const anchorX =
         this.width * ratio + Math.sin(this.time * 0.55 + i * 1.37) * (this.width * 0.045);
-      const surfaceDisp = this.getWaterY(anchorX) - baseWaterY;
-      const topWidth = 34 + (i % 3) * 26 + Math.abs(surfaceDisp) * 0.45;
-      const spreadBottom = topWidth * 3.1;
-      const slant = 90 + Math.sin(this.time * 0.35 + i) * 32;
-      const shimmer = 0.055 + 0.035 * Math.sin(this.time * 1.3 + i * 2.1);
-
-      const rayGrad = ctx.createLinearGradient(anchorX, baseWaterY - 12, anchorX + slant, this.height);
-      rayGrad.addColorStop(0, `rgba(125, 211, 252, ${shimmer * 1.45})`);
-      rayGrad.addColorStop(0.45, `rgba(56, 189, 248, ${shimmer * 0.65})`);
-      rayGrad.addColorStop(1, 'rgba(14, 165, 233, 0)');
+      const topWidth = 42 + (i % 3) * 26;
+      const spreadBottom = topWidth * 2.9;
+      const slant = 90 + Math.sin(this.time * 0.35 + i) * 28;
+      const shimmer = 0.04 + 0.02 * Math.sin(this.time * 1.2 + i * 2.1);
 
       ctx.beginPath();
       ctx.moveTo(anchorX - topWidth * 0.5, baseWaterY - 24);
@@ -575,27 +590,11 @@ export class WaterSimulation {
       ctx.lineTo(anchorX + slant + spreadBottom * 0.5, this.height);
       ctx.lineTo(anchorX + slant - spreadBottom * 0.5, this.height);
       ctx.closePath();
-      ctx.fillStyle = rayGrad;
+      ctx.fillStyle = `rgba(125, 211, 252, ${shimmer.toFixed(3)})`;
       ctx.fill();
     }
 
-    // 3. Soft seabed caustic glow bands along the bottom
-    const seabedY = this.height - 6;
-    for (let i = 0; i < 6; i++) {
-      const cx =
-        ((i + 0.5) / 6) * this.width + Math.sin(this.time * 0.9 + i * 1.7) * 55;
-      const rx = 95 + Math.sin(this.time * 1.4 + i) * 28;
-      const glow = ctx.createRadialGradient(cx, seabedY, 6, cx, seabedY, rx);
-      glow.addColorStop(0, 'rgba(103, 232, 249, 0.14)');
-      glow.addColorStop(1, 'rgba(14, 165, 233, 0)');
-      ctx.fillStyle = glow;
-      ctx.beginPath();
-      ctx.ellipse(cx, seabedY, rx, 24, 0, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    // 4. Underwater corals, swaying kelp, reef fish school, jellyfish & marine snow
-    ctx.globalCompositeOperation = 'source-over';
+    // 3. Underwater corals, swaying kelp, reef fish school, jellyfish & marine snow
     this.sea.render(ctx, (x) => this.getWaterY(x));
     ctx.restore();
 
@@ -628,36 +627,8 @@ export class WaterSimulation {
     ctx.lineTo(0, this.height);
     ctx.closePath();
 
-    const frontGrad = ctx.createLinearGradient(0, baseWaterY - 20, 0, this.height);
-    frontGrad.addColorStop(0, 'rgba(34, 211, 238, 0.24)');
-    frontGrad.addColorStop(0.14, 'rgba(14, 165, 233, 0.28)');
-    frontGrad.addColorStop(0.55, 'rgba(3, 105, 161, 0.38)');
-    frontGrad.addColorStop(1, 'rgba(4, 22, 48, 0.56)');
-    ctx.fillStyle = frontGrad;
+    ctx.fillStyle = this.cachedFrontGrad ?? 'rgba(14, 165, 233, 0.3)';
     ctx.fill();
-
-    // Clip surface caustic shimmer ribbons just below waterline
-    ctx.clip();
-    ctx.globalCompositeOperation = 'screen';
-
-    for (let band = 0; band < 2; band++) {
-      ctx.beginPath();
-      const offset = 12 + band * 16;
-      const spacing = this.getColumnSpacing();
-      for (let i = 0; i < COLUMN_COUNT; i++) {
-        const x = i * spacing;
-        const waveY = baseWaterY + this.columns[i].y;
-        const ripple =
-          Math.sin(i * 0.22 + this.time * (2.2 + band * 0.7) + band * 2.1) * (3.5 + band * 2);
-        const y = waveY + offset + ripple;
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.strokeStyle =
-        band === 0 ? 'rgba(165, 243, 252, 0.16)' : 'rgba(103, 232, 249, 0.09)';
-      ctx.lineWidth = band === 0 ? 5 : 9;
-      ctx.stroke();
-    }
     ctx.restore();
 
     // 2. Glowing luminous meniscus & dynamic foam highlight along front wave crest
@@ -708,41 +679,19 @@ export class WaterSimulation {
     // 4. Front-layer rising bubbles
     this.renderBubbles(ctx, 'front');
 
-    // 5. Ballistic splash droplets & spray mist
-    ctx.save();
+    // 5. Ballistic splash droplets & spray mist (fast zero-gradient circles)
     for (const d of this.droplets) {
       const lifeProgress = d.life / d.maxLife;
       const fade = Math.max(0, 1 - lifeProgress * lifeProgress);
       const alpha = d.alpha * fade;
 
-      if (d.isMist) {
-        ctx.fillStyle = `rgba(224, 247, 255, ${alpha * 0.7})`;
-        ctx.beginPath();
-        ctx.arc(d.x, d.y, d.radius, 0, Math.PI * 2);
-        ctx.fill();
-      } else {
-        // Motion-stretched droplet with specular highlight
-        const speed = Math.hypot(d.vx, d.vy);
-        const angle = Math.atan2(d.vy, d.vx);
-        const stretch = 1 + Math.min(1.6, speed * 0.085);
-
-        ctx.save();
-        ctx.translate(d.x, d.y);
-        ctx.rotate(angle);
-
-        const grad = ctx.createRadialGradient(-d.radius * 0.25, -d.radius * 0.25, 0.3, 0, 0, d.radius * stretch);
-        grad.addColorStop(0, `rgba(255, 255, 255, ${alpha})`);
-        grad.addColorStop(0.55, `rgba(165, 243, 252, ${alpha * 0.85})`);
-        grad.addColorStop(1, `rgba(14, 165, 233, ${alpha * 0.45})`);
-
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.ellipse(0, 0, d.radius * stretch, d.radius * 0.86, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
+      ctx.fillStyle = d.isMist
+        ? `rgba(224, 247, 255, ${(alpha * 0.65).toFixed(2)})`
+        : `rgba(186, 235, 255, ${(alpha * 0.88).toFixed(2)})`;
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, d.radius, 0, Math.PI * 2);
+      ctx.fill();
     }
-    ctx.restore();
   }
 
   private renderBubbles(ctx: CanvasRenderingContext2D, layer: 'back' | 'front'): void {

@@ -75,7 +75,7 @@ export function App() {
     let height = stageEl.clientHeight || window.innerHeight;
 
     const setupCanvasSize = (w: number, h: number) => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
       for (const canvas of [backCanvas, frontCanvas]) {
         canvas.width = Math.floor(w * dpr);
         canvas.height = Math.floor(h * dpr);
@@ -83,10 +83,8 @@ export function App() {
         canvas.style.height = `${h}px`;
       }
       if (webglCanvas) {
-        // Slightly lower pixel ratio for WebGL caustics keeps shader cost negligible
-        const glScale = Math.min(dpr, 1.25);
-        webglCanvas.width = Math.floor(w * glScale);
-        webglCanvas.height = Math.floor(h * glScale);
+        webglCanvas.width = Math.max(1, Math.floor(w * 0.5));
+        webglCanvas.height = Math.max(1, Math.floor(h * 0.5));
         webglCanvas.style.width = `${w}px`;
         webglCanvas.style.height = `${h}px`;
       }
@@ -119,12 +117,24 @@ export function App() {
       water.splash(width * 0.56, 10, width * 0.24, false);
     }, 280);
 
+    const applyInitialSizes = () => {
+      const snaps = physics.getSnapshots();
+      for (const snap of snaps) {
+        const el = itemElementsRef.current.get(snap.id);
+        if (!el) continue;
+        el.style.width = `${snap.width}px`;
+        el.style.height = `${snap.height}px`;
+      }
+    };
+    applyInitialSizes();
+
     const handleResize = () => {
       width = stageEl.clientWidth || window.innerWidth;
       height = stageEl.clientHeight || window.innerHeight;
       setupCanvasSize(width, height);
       water.resize(width, height);
       physics.resize(width, height);
+      applyInitialSizes();
     };
     window.addEventListener('resize', handleResize);
 
@@ -149,6 +159,12 @@ export function App() {
     window.addEventListener('devicemotion', handleDeviceMotion);
 
     const frame = (now: number) => {
+      rafId = window.requestAnimationFrame(frame);
+      if (document.hidden) {
+        lastTime = now;
+        return;
+      }
+
       const rawDt = (now - lastTime) / 1000;
       const dt = Math.min(0.05, Math.max(0.001, rawDt));
       lastTime = now;
@@ -194,17 +210,12 @@ export function App() {
 
         const tx = snap.x - snap.width * 0.5;
         const ty = snap.y - snap.height * 0.5;
-        el.style.width = `${snap.width}px`;
-        el.style.height = `${snap.height}px`;
-        el.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) rotate(${snap.angle.toFixed(4)}rad)`;
-        el.style.setProperty('--submerged', snap.submergedRatio.toFixed(2));
+        el.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotate(${snap.angle.toFixed(3)}rad)`;
       }
 
       water.renderBack(backCtx);
       webglOverlay?.render(dt, width, height, (x) => water.getWaterY(x));
       water.renderFront(frontCtx);
-
-      rafId = window.requestAnimationFrame(frame);
     };
 
     rafId = window.requestAnimationFrame(frame);

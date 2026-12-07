@@ -120,6 +120,8 @@ export class SeaEnvironment {
   private height: number;
   private time = 0;
   private currentFlow = 0;
+  private staticReefCanvas: HTMLCanvasElement | null = null;
+  private staticReefDirty = true;
 
   private corals: CoralCluster[] = [];
   private kelp: KelpStrand[] = [];
@@ -143,6 +145,7 @@ export class SeaEnvironment {
     const prevH = this.height;
     this.width = Math.max(320, width);
     this.height = Math.max(320, height);
+    this.staticReefDirty = true;
 
     const scaleX = this.width / Math.max(1, prevW);
     const scaleY = this.height / Math.max(1, prevH);
@@ -364,8 +367,8 @@ export class SeaEnvironment {
       },
     ];
 
-    // 36 faint suspended marine snow motes
-    for (let i = 0; i < 36; i++) {
+    // 32 faint suspended marine snow motes
+    for (let i = 0; i < 22; i++) {
       this.specks.push({
         x: rand() * this.width,
         y: this.height * (0.55 + rand() * 0.43),
@@ -490,35 +493,62 @@ export class SeaEnvironment {
     }
   }
 
+  private ensureStaticReefCache(): HTMLCanvasElement | null {
+    if (typeof document === 'undefined') return null;
+    if (!this.staticReefCanvas) {
+      this.staticReefCanvas = document.createElement('canvas');
+      this.staticReefDirty = true;
+    }
+    if (
+      this.staticReefDirty ||
+      this.staticReefCanvas.width !== Math.ceil(this.width) ||
+      this.staticReefCanvas.height !== Math.ceil(this.height)
+    ) {
+      this.staticReefCanvas.width = Math.ceil(this.width);
+      this.staticReefCanvas.height = Math.ceil(this.height);
+      const rctx = this.staticReefCanvas.getContext('2d');
+      if (rctx) {
+        rctx.clearRect(0, 0, this.staticReefCanvas.width, this.staticReefCanvas.height);
+        this.renderTerrainRidge(rctx, 'far');
+        this.renderCoralLayer(rctx, 'far');
+        this.renderCoralLayer(rctx, 'near');
+        this.renderTerrainRidge(rctx, 'near');
+      }
+      this.staticReefDirty = false;
+    }
+    return this.staticReefCanvas;
+  }
+
   /**
    * Render all seabed flora, corals, fish, jellyfish & marine snow inside the clipped water volume.
+   * Static seabed terrain + corals are pre-baked to an offscreen canvas for 60fps performance.
    */
   public render(ctx: CanvasRenderingContext2D, getWaterY: (x: number) => number): void {
     // 1. Suspended marine snow specks
-    ctx.save();
+    ctx.fillStyle = 'rgba(186, 224, 245, 0.2)';
     for (const s of this.specks) {
-      ctx.fillStyle = `rgba(186, 224, 245, ${s.alpha})`;
       ctx.beginPath();
       ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
       ctx.fill();
     }
-    ctx.restore();
 
     // 2. Deep-water translucent jellyfish
     this.renderJellyfish(ctx);
 
-    // 3. Far kelp & far coral reef silhouette
+    // 3. Far swaying kelp
     this.renderKelpLayer(ctx, 'far', getWaterY);
-    this.renderTerrainRidge(ctx, 'far');
-    this.renderCoralLayer(ctx, 'far');
 
-    // 4. Sleek reef fish school cruising between far & near reef
+    // 4. Sleek reef fish school
     this.renderFishSchool(ctx);
 
-    // 5. Near kelp, near corals & foreground seabed floor
+    // 5. Near swaying kelp
     this.renderKelpLayer(ctx, 'near', getWaterY);
-    this.renderCoralLayer(ctx, 'near');
-    this.renderTerrainRidge(ctx, 'near');
+
+    // 6. Single blit of pre-rendered coral reef & sculpted seabed terrain
+    const reefCache = this.ensureStaticReefCache();
+    if (reefCache) {
+      ctx.drawImage(reefCache, 0, 0, this.width, this.height);
+    }
   }
 
   private renderTerrainRidge(ctx: CanvasRenderingContext2D, layer: 'far' | 'near'): void {

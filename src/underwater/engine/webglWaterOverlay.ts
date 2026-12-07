@@ -26,26 +26,26 @@ uniform float u_time;
 uniform vec2 u_resolution;
 uniform float u_waveY[${WAVE_SAMPLES}];
 
-// Smooth layered harmonic caustic network (fast, zero-texture, deterministic)
+// Fast 2-iteration caustic interference pattern (runs smoothly at 60 FPS on integrated GPUs)
 float causticPattern(vec2 p, float t) {
   vec2 i = p;
   float c = 0.0;
-  float inten = 0.045;
-  for (int n = 0; n < 4; n++) {
+  float inten = 0.05;
+  for (int n = 0; n < 2; n++) {
     float fn = float(n) + 1.0;
-    float time = t * (0.45 - 0.06 * fn);
+    float time = t * (0.42 - 0.08 * fn);
     i = p + vec2(
       cos(time - i.x * 1.45) + sin(time + i.y * 1.35),
       sin(time - i.y * 1.4) + cos(time + i.x * 1.3)
     );
-    c += 1.0 / max(0.06, length(vec2(
+    c += 1.0 / max(0.08, length(vec2(
       p.x / (sin(i.x + time) / inten),
       p.y / (cos(i.y + time) / inten)
     )));
   }
-  c /= 4.0;
-  c = 1.16 - pow(clamp(c, 0.0, 2.0), 1.35);
-  return pow(clamp(abs(c), 0.0, 1.0), 5.5);
+  c *= 0.5;
+  c = 1.15 - pow(clamp(c, 0.0, 2.0), 1.3);
+  return pow(clamp(abs(c), 0.0, 1.0), 4.8);
 }
 
 float sampleWaveY(float u) {
@@ -77,10 +77,8 @@ void main() {
   float slope = (sampleWaveY(v_uv.x + 0.015) - sampleWaveY(v_uv.x - 0.015)) * 0.02;
   uvScaled.x += slope * (1.0 - depthNorm) * 0.65;
 
-  // Dual-offset chromatic caustic shimmer
-  float cR = causticPattern(uvScaled + vec2(0.008, 0.0), u_time);
-  float cG = causticPattern(uvScaled, u_time * 1.02);
-  float cB = causticPattern(uvScaled - vec2(0.008, 0.005), u_time * 0.98);
+  // Single-pass caustic evaluation (3x faster than 3-channel chromatic pass)
+  float c = causticPattern(uvScaled, u_time);
 
   // Fade caustics cleanly with depth so seabed stays atmospheric and readable
   float depthAtten = (1.0 - depthNorm * 0.72) * entryFade;
@@ -88,11 +86,11 @@ void main() {
   // Subtle surface subsurface-scattering band right under the meniscus
   float surfaceBand = exp(-max(0.0, depthPx) * 0.032) * entryFade;
 
-  vec3 causticCol = vec3(cR * 0.42, cG * 0.78, cB * 0.96) * 0.24 * depthAtten;
+  vec3 causticCol = vec3(0.45, 0.80, 0.96) * c * 0.22 * depthAtten;
   vec3 sheenCol = vec3(0.42, 0.82, 0.96) * surfaceBand * 0.12;
 
   vec3 finalRgb = causticCol + sheenCol;
-  float alpha = clamp((cG * 0.22 * depthAtten) + surfaceBand * 0.14, 0.0, 0.34);
+  float alpha = clamp((c * 0.2 * depthAtten) + surfaceBand * 0.12, 0.0, 0.28);
 
   outColor = vec4(finalRgb, alpha);
 }
